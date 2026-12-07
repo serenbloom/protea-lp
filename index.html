@@ -29,7 +29,7 @@
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
       font-family: 'Noto Sans JP', sans-serif;
-      font-weight: 300;
+      font-weight: 400;
       color: #1a1a18;
       background: #FAFAF7;
       line-height: 1.8;
@@ -49,7 +49,9 @@
       --gold-light:   #E8D4B5;
       --text:         #1a1a18;
       --text-mid:     #4A4A46;
-      --text-light:   #8A8A82;
+      --text-light:   #66665F;
+      --header-h:     72px;
+      --gold-ink:     #85663A;
       --white:        #FFFFFF;
       --border:       rgba(43,61,44,0.12);
     }
@@ -65,7 +67,7 @@
       font-size: 0.75rem;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-ink);
       display: block;
       margin-bottom: 1rem;
     }
@@ -153,7 +155,8 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
-      padding: 1.2rem 2rem;
+      height: var(--header-h);
+      padding: 0 2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -201,7 +204,9 @@
       flex-direction: column;
       gap: 5px;
       cursor: pointer;
-      padding: 4px;
+      padding: 10px 6px;
+      background: none;
+      border: 0;
     }
     .hamburger span {
       width: 24px;
@@ -216,7 +221,7 @@
       min-height: 100svh;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      padding-top: 72px;
+      padding-top: 0;
       overflow: hidden;
       background: var(--cream-light);
     }
@@ -232,7 +237,7 @@
       font-size: 0.75rem;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-ink);
       border: 1px solid var(--gold-light);
       padding: 0.4rem 1rem;
       margin-bottom: 2rem;
@@ -263,6 +268,14 @@
       flex-direction: column;
       gap: 1rem;
       align-items: flex-start;
+    }
+    .hero-actions .btn-primary,
+    .hero-actions .btn-outline {
+      width: 100%;
+      max-width: 300px;
+      text-align: center;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
     }
     .hero-note {
       font-size: 0.8rem;
@@ -326,9 +339,10 @@
 
     /* ===================== NEW BADGE SECTION ===================== */
     #new-announcement {
+      margin-top: var(--header-h);
       background: var(--green-deep);
       color: var(--white);
-      padding: 1.2rem 2rem;
+      padding: 0.9rem 1.5rem;
       text-align: center;
     }
     #new-announcement p {
@@ -448,7 +462,7 @@
     }
     .product-intro-tagline {
       font-size: 0.92rem;
-      color: var(--gold);
+      color: var(--gold-ink);
       letter-spacing: 0.2em;
       margin-bottom: 2rem;
       font-family: 'Cormorant Garamond', serif;
@@ -545,7 +559,7 @@
       font-size: 0.8rem;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-ink);
       margin-bottom: 1rem;
       display: block;
     }
@@ -1072,7 +1086,7 @@
       font-size: 0.82rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
+      color: rgba(255,255,255,0.66);
       margin-bottom: 1rem;
       font-family: 'Cormorant Garamond', serif;
     }
@@ -1193,7 +1207,7 @@
       font-size: 0.82rem;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
+      color: rgba(255,255,255,0.66);
       margin-bottom: 0.8rem;
     }
     .value-product.highlight .value-product-brand { color: var(--gold); }
@@ -1314,7 +1328,7 @@
       font-size: 0.78rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-ink);
       display: block;
       margin-bottom: 0.5rem;
     }
@@ -1392,7 +1406,7 @@
     .cta-plan-subscription .cta-plan-label {
       font-size: 0.75rem;
       letter-spacing: 0.18em;
-      color: var(--gold);
+      color: var(--gold-ink);
       margin-bottom: 0.8rem;
       font-weight: 500;
     }
@@ -1422,7 +1436,7 @@
     }
     .cta-plan-saving {
       font-size: 0.78rem;
-      color: var(--gold);
+      color: var(--gold-ink);
       letter-spacing: 0.08em;
       margin-bottom: 1.8rem;
     }
@@ -1466,7 +1480,7 @@
       margin-top: 1.8rem;
     }
     .cta-scent-pick {
-      font-size: 0.7rem;
+      font-size: 0.78rem;
       color: var(--text-light);
       letter-spacing: 0.08em;
       margin-bottom: 0.6rem;
@@ -1474,7 +1488,7 @@
     .cta-scent-btns { display: flex; flex-direction: column; gap: 0.6rem; }
     .cta-scent-btns a { letter-spacing: 0.06em; padding-left: 0.8rem; padding-right: 0.8rem; text-align: center; }
     .cta-plan-cancel-note {
-      font-size: 0.63rem;
+      font-size: 0.75rem;
       color: var(--text-light);
       margin-top: 0.7rem;
       letter-spacing: 0.05em;
@@ -1498,7 +1512,7 @@
     }
     .hero-title-2 em {
       font-style: italic;
-      color: var(--gold);
+      color: var(--gold-ink);
       font-family: 'Noto Serif JP', serif;
     }
     .hero-betatsuki {
@@ -1592,7 +1606,7 @@
       font-size: 0.8rem;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-ink);
       margin-bottom: 0.8rem;
       display: block;
     }
@@ -1768,7 +1782,7 @@
     }
     .how-scene-label {
       font-size: 0.78rem;
-      color: var(--gold);
+      color: var(--gold-ink);
       letter-spacing: 0.15em;
       font-family: 'Cormorant Garamond', serif;
       text-transform: uppercase;
@@ -1823,7 +1837,7 @@
       background: var(--gold);
       color: #fff;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.7rem;
+      font-size: 0.78rem;
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -1858,6 +1872,321 @@
       .how-cards { grid-template-columns: 1fr; }
       .how-card-photo { height: 180px; }
     }
+  
+    /* ===================== HERO PRICE ===================== */
+    .hero-price-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.6rem;
+      margin: 0.4rem 0 1.6rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--gold-light);
+      max-width: 420px;
+      color: var(--green-deep);
+    }
+    .hero-price-line-name { width: 100%; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--text-mid); }
+    .hero-price-line-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; line-height: 1; letter-spacing: 0.02em; }
+    .hero-price-line-tax { font-size: 0.75rem; color: var(--text-mid); }
+    .hero-price-line-sub { font-size: 0.85rem; color: var(--gold-ink); letter-spacing: 0.06em; margin-left: 0.4rem; }
+    .hero-caption { display: none; }
+
+    /* ===================== SWIPE HINT ===================== */
+    .swipe-hint { display: none; }
+
+    /* ===================== STICKY CTA (mobile) ===================== */
+    .sticky-cta { display: none; }
+    @media (max-width: 900px) {
+      .sticky-cta {
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+        background: rgba(250, 250, 247, 0.97);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -6px 20px rgba(43, 61, 44, 0.08);
+        transform: translateY(110%);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .sticky-cta.is-shown { transform: translateY(0); }
+      .sticky-cta-info { display: flex; flex-direction: column; line-height: 1.3; }
+      .sticky-cta-price { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; letter-spacing: 0.08em; color: var(--green-deep); }
+      .sticky-cta-price small { font-family: 'Noto Sans JP', sans-serif; font-size: 0.75rem; margin-left: 0.1rem; }
+      .sticky-cta-note { font-size: 0.75rem; color: var(--text-mid); letter-spacing: 0.04em; }
+      .sticky-cta-btn {
+        flex-shrink: 0;
+        background: var(--green-deep);
+        color: var(--white);
+        font-size: 0.9rem;
+        letter-spacing: 0.1em;
+        padding: 0.95rem 1.4rem;
+        text-decoration: none;
+      }
+      footer { padding-bottom: 5.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sticky-cta { transition: none; }
+    }
+
+    /* ===================== MOBILE: SHORTER PAGE ===================== */
+    @media (max-width: 900px) {
+      .hero-image { order: -1; min-height: 0; height: 78vw; max-height: 520px; }
+      .hero-image-photo { min-height: 0; height: 100%; }
+      .hero-scroll { display: none; }
+      .hero-price-line { display: none; }
+      .hero-caption {
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 3.5rem 1.25rem 1.1rem;
+        background: linear-gradient(to top, rgba(22, 30, 22, 0.62), rgba(22, 30, 22, 0.28) 55%, rgba(22, 30, 22, 0));
+        color: var(--white);
+        pointer-events: none;
+      }
+      .hero-caption-name {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 0.85rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.86);
+      }
+      .hero-caption-price {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.45rem;
+        line-height: 1;
+        letter-spacing: 0.04em;
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+      }
+      .hero-caption-price small { font-family: 'Noto Sans JP', sans-serif; font-size: 0.75rem; margin-left: 0.35rem; opacity: 0.85; }
+      .hero-caption-sep { display: inline-block; width: 1px; height: 0.8em; background: rgba(255, 255, 255, 0.55); margin: 0 0.7rem; align-self: center; }
+    }
+    @media (max-width: 640px) {
+      :root { --header-h: 60px; }
+      header { padding: 0 1.25rem; }
+      .header-logo { font-size: 1.35rem; }
+      .header-nav { top: var(--header-h); }
+      #site-header.menu-open .header-nav {
+        display: flex;
+        position: fixed;
+        left: 0; right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.5rem 1.25rem 1.5rem;
+        background: rgba(250, 250, 247, 0.98);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 12px 24px rgba(43, 61, 44, 0.08);
+      }
+      #site-header.menu-open .header-nav a { padding: 0.95rem 0.25rem; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+      #site-header.menu-open .header-nav .header-cta { margin-top: 1rem; text-align: center; border-bottom: 0; }
+      #site-header.menu-open .hamburger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+      #site-header.menu-open .hamburger span:nth-child(2) { opacity: 0; }
+      #site-header.menu-open .hamburger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+      #new-announcement p { font-size: 0.8rem; letter-spacing: 0.08em; line-height: 1.7; }
+      .hero-content { padding: 2.2rem 1.5rem 2.5rem; }
+      .hero-badge { margin-bottom: 1.2rem; }
+      .hero-actions .btn-primary, .hero-actions .btn-outline { max-width: none; }
+      :is(#problem, #why-no-sticky, #testimonials, #product-intro, #features, #how-to-use, #new-product, #ingredients, #brand-story, #why-oil, #value, #multi-use, #cta, #line-section, #faq) {
+        padding-top: 4.5rem;
+        padding-bottom: 4.5rem;
+      }
+      .swipe-hint {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        font-size: 0.78rem;
+        color: var(--text-mid);
+        letter-spacing: 0.04em;
+        margin: -1.5rem 0 1rem;
+      }
+      .testimonials-header { margin-bottom: 2.5rem; }
+      .testimonials-grid,
+      .how-cards {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.9rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        margin: 0 -2rem;
+        padding: 0.25rem 2rem 1rem;
+        scroll-padding: 0 2rem;
+        scrollbar-width: none;
+      }
+      .testimonials-grid::-webkit-scrollbar,
+      .how-cards::-webkit-scrollbar { display: none; }
+      .testimonials-grid > *,
+      .how-cards > * {
+        flex: 0 0 84%;
+        scroll-snap-align: start;
+      }
+      /* cards scrolled off to the side never intersect the viewport: show them as-is */
+      .testimonials-grid .fade-in,
+      .how-cards .fade-in { opacity: 1; transform: none; }
+      .how-detail-intro { margin-bottom: 2rem; }
+    }
+  
+    /* ===================== SHOP (purchase selector) ===================== */
+    .shop {
+      text-align: left;
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 2.25rem 2rem 2rem;
+      margin: 0 auto 2.5rem;
+      max-width: 640px;
+    }
+    .shop-step + .shop-step { margin-top: 2.25rem; }
+    .shop-step-title {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      color: var(--green-deep);
+      margin-bottom: 1rem;
+    }
+    .shop-step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 1.7rem; height: 1.7rem;
+      border-radius: 50%;
+      border: 1px solid var(--green-deep);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .shop-scents, .shop-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .shop-option {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      background: var(--white);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .shop-option:hover { border-color: var(--green-mid); }
+    .shop-option:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 2px; }
+    .shop-option.is-selected {
+      border-color: var(--green-deep);
+      box-shadow: inset 0 0 0 1px var(--green-deep);
+    }
+    .shop-option.is-selected::after {
+      content: '';
+      position: absolute;
+      top: 0.7rem; right: 0.7rem;
+      width: 1.25rem; height: 1.25rem;
+      border-radius: 50%;
+      background: var(--green-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 0.8rem no-repeat;
+    }
+    .shop-option.is-soldout { cursor: not-allowed; }
+    .shop-option.is-soldout .shop-scent-img img,
+    .shop-option.is-soldout .shop-plan-head { opacity: 0.45; }
+    .shop-scent { padding: 0 0 1rem; overflow: hidden; }
+    .shop-scent-img { display: block; aspect-ratio: 1 / 1; background: #EEF0EF; overflow: hidden; }
+    .shop-scent-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .shop-scent:hover .shop-scent-img img { transform: scale(1.03); }
+    .shop-scent-name {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.98rem;
+      color: var(--green-deep);
+      padding: 0.9rem 1rem 0.2rem;
+    }
+    .shop-scent-img { position: relative; }
+    .shop-new {
+      position: absolute;
+      top: 0.7rem; left: 0.7rem;
+      z-index: 1;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      color: var(--white);
+      background: var(--gold-ink);
+      padding: 0.05rem 0.45rem;
+    }
+    .shop-scent-desc { font-size: 0.8rem; color: var(--text-mid); line-height: 1.6; padding: 0 1rem; }
+    .shop-plan { padding: 1.4rem 1.1rem 1.1rem; }
+    .shop-plan-badge {
+      position: absolute;
+      top: -0.7rem; left: 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      background: var(--gold);
+      color: var(--green-deep);
+      padding: 0.15rem 0.7rem;
+    }
+    .shop-plan-head { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 0.7rem; }
+    .shop-plan-name { font-family: 'Noto Serif JP', serif; font-size: 0.98rem; color: var(--green-deep); }
+    .shop-plan-price { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; line-height: 1.1; color: var(--green-deep); }
+    .shop-plan-price small { font-family: 'Noto Sans JP', sans-serif; font-size: 0.75rem; color: var(--text-mid); margin-left: 0.3rem; }
+    .shop-plan-points { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; color: var(--text-mid); line-height: 1.5; }
+    .shop-plan-points span::before { content: ''; display: inline-block; width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--gold); margin-right: 0.45rem; vertical-align: 0.15em; }
+    .shop-stock:empty { display: none; }
+    .shop-stock {
+      align-self: flex-start;
+      margin: 0.6rem 1rem 0;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 0.1rem 0.55rem;
+      color: #8A3B2E;
+      background: #F7E9E5;
+    }
+    .shop-plan .shop-stock { margin: 0.7rem 0 0; }
+    .shop-stock.is-out { color: var(--text-mid); background: var(--cream); }
+    .shop-summary {
+      margin-top: 2.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .shop-summary-line {
+      display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 0.3rem 0.9rem;
+      font-size: 0.9rem; color: var(--text-mid); margin-bottom: 1rem;
+    }
+    .shop-summary-price { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: var(--green-deep); }
+    .shop-buy {
+      display: block;
+      background: var(--green-deep);
+      color: var(--white);
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      padding: 1.15rem 1.5rem;
+      text-decoration: none;
+      transition: background 0.25s ease;
+    }
+    .shop-buy:hover { background: var(--green-mid); }
+    .shop-buy.is-disabled { background: #B9BDB7; pointer-events: none; }
+    .shop-note { font-size: 0.75rem; color: var(--text-mid); margin-top: 0.8rem; line-height: 1.7; }
+    @media (max-width: 640px) {
+      .shop { padding: 1.75rem 1rem 1.5rem; margin-left: -0.5rem; margin-right: -0.5rem; }
+      .shop-scents, .shop-plans { gap: 0.6rem; }
+      .shop-scent-name { font-size: 0.9rem; padding: 0.75rem 0.75rem 0.15rem; }
+      .shop-scent-desc { padding: 0 0.75rem; font-size: 0.75rem; }
+      .shop-stock { margin: 0.5rem 0.75rem 0; }
+      .shop-plan { padding: 1.3rem 0.8rem 0.9rem; }
+      .shop-plan-price { font-size: 1.6rem; }
+      .shop-plan-points { font-size: 0.75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shop-scent-img img { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -1866,15 +2195,15 @@
   <header id="site-header">
     <a href="#hero" class="header-logo">PROTEA</a>
     <nav class="header-nav">
-      <a href="#testimonials">お客様の変化</a>
+      <a href="#testimonials">お客様の声</a>
       <a href="#product-intro">商品について</a>
       <a href="#how-to-use">使い方</a>
       <a href="#brand-story">ブランドストーリー</a>
-      <a href="#new-product" style="color:var(--gold);">NEW</a>
+      <a href="#new-product" style="color:var(--gold-ink);">NEW</a>
       <a href="#faq">FAQ</a>
       <a href="#cta" class="header-cta">購入する</a>
     </nav>
-    <button class="hamburger" aria-label="メニュー" onclick="toggleMenu()">
+    <button class="hamburger" aria-label="メニュー" aria-expanded="false" onclick="toggleMenu()">
       <span></span><span></span><span></span>
     </button>
   </header>
@@ -1897,27 +2226,27 @@
       <p class="hero-title-2">
         だからこそ、<em>肌本来の力</em>を育てるために<em>新鮮な</em>オイルを選んでほしい。
       </p>
+      <div class="hero-actions" id="hero-actions">
+        <a href="#cta" class="btn-primary">今すぐ購入する</a>
+        <a href="#product-intro" class="btn-outline">商品を詳しく見る</a>
+        <span class="hero-note">送料無料 / 数量限定販売</span>
+      </div>
       <div class="hero-betatsuki hero-power-block">
         <p class="hero-betatsuki-title">「肌力」が整うと、こんなサポートが期待できます</p>
         <ul class="hero-power-list">
           <li><span class="hero-power-main">うるおいへのなじみの早さをサポート</span><span class="hero-power-note">（使い始めてすぐに、なじみを感じやすく）</span></li>
           <li><span class="hero-power-main">乾いてこわばった肌に、しなやかさを</span><span class="hero-power-note">（肌の柔軟性を引き出すサポート）</span></li>
-          <li><span class="hero-power-main">美容成分がなじみやすい肌に整える</span><span class="hero-power-note">（角層に美容成分がなじみやすいコンディションへ）</span></li>
           <li><span class="hero-power-main">うるおいを逃しにくい肌へ</span><span class="hero-power-note">（せっかくのうるおいをキープしやすく）</span></li>
-          <li><span class="hero-power-main">肌力が土台になければ、なじみにくい</span><span class="hero-power-note">（まずは肌自身が受け取る力を整えることから）</span></li>
         </ul>
-      </div>
-      <div class="hero-actions">
-        <a href="#cta" class="btn-primary">今すぐ購入する</a>
-        <a href="#product-intro" class="btn-outline">商品を詳しく見る</a>
-        <span class="hero-note">送料無料 / 数量限定販売</span>
       </div>
     </div>
     <div class="hero-image">
       <video class="hero-image-photo" autoplay muted loop playsinline poster="images/hero-video-poster.jpg">
         <source src="images/hero-video.mp4" type="video/mp4" />
       </video>
-      <div class="hero-scroll">Scroll</div>
+      <div class="hero-caption">
+        <span class="hero-caption-name">Botanical Pure Oil</span>
+      </div>
     </div>
   </section>
 
@@ -1978,9 +2307,10 @@
   <section id="testimonials">
     <div class="container">
       <div class="testimonials-header fade-in">
-        <span class="section-label">Before → After</span>
-        <h2 class="section-title">実際に使っていただいた方の<em style="font-style:normal;">変化</em></h2>
+        <span class="section-label">Voice</span>
+        <h2 class="section-title">お使いいただいた方の<em style="font-style:normal;">声</em></h2>
       </div>
+      <p class="swipe-hint" aria-hidden="true">横にスワイプして、ほかの声も見る（全9件）<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
       <div class="testimonials-grid">
         <div class="testimonial-card fade-in">
           <div class="testimonial-quote">"</div>
@@ -2119,6 +2449,7 @@
         <h2 class="section-title">使い方</h2>
       </div>
       <p class="how-detail-intro fade-in">お手入れの目的にあわせて、適量を手のひらでとってお使いください。</p>
+      <p class="swipe-hint" aria-hidden="true">横にスワイプして、ほかの使い方も見る（全6種）<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
       <div class="how-cards">
 
         <!-- デイリーケア -->
@@ -2355,9 +2686,8 @@
         <span class="section-label fade-in">Why Oil</span>
         <h2 class="section-title fade-in">なぜ、今オイルを選ぶのか。</h2>
         <div class="why-oil-body fade-in">
-          <p>夏の肌は、思っている以上に消耗しています。紫外線、冷房による乾燥、汗と皮脂のバランスの乱れ——気づかないうちに、肌はたくさんのストレスを受けています。</p>
-          <p>そして迎える秋口。季節の変わり目は、肌の皮脂やうるおいの分泌量が自然と落ち着きやすいタイミングだと言われています。</p>
-          <p>冷暖房による乾燥、くすみ、たるみ、毛穴の目立ちなど。肌のお悩みは一つひとつ違って見えても、たどっていくと「代謝」や「うるおい」という、肌にとっての土台部分に行き着くことが多いと言われています。</p>
+          <p>紫外線、冷暖房による乾燥、季節の変わり目のゆらぎ。気づかないうちに、肌は一年を通してたくさんの刺激を受けています。</p>
+          <p>乾燥、ごわつき、つや不足。肌のお悩みは一つひとつ違って見えても、たどっていくと「うるおい」という、肌にとっての土台部分に行き着くことが多いと言われています。</p>
         </div>
 
         <div class="skin-diagram fade-in">
@@ -2380,7 +2710,7 @@
         </div>
 
         <div class="why-oil-body fade-in">
-          <p>土台となる代謝やうるおいが、肌の表面（角層）になじみやすい状態を整えるために活用されているのが、オイルという選択肢です。</p>
+          <p>うるおいが肌の表面（角層）になじみやすい状態を整えるために活用されているのが、オイルという選択肢です。</p>
           <p>PROTEAは、複数の植物オイルをブレンドすることで、ビタミン様の栄養や、オイル自体が酸化しにくい設計など、いくつもの働きを一本に重ねています。だからこそ、季節の変わり目のケアにも、日々のうるおいケアにも選んでいただいています。</p>
         </div>
       </div>
@@ -2492,42 +2822,59 @@
         贅沢を、日常に。<br />特別から、毎日へ。
       </h2>
       <p class="cta-body fade-in">数量限定販売です。在庫がなくなり次第、販売は一度終了となります。<br />気になっていた方は、このタイミングでご購入ください。</p>
-      <div class="cta-product-info fade-in">
-        <p class="cta-product-name">ボタニカルピュアオイル</p>
-        <p class="cta-product-volume">Botanical Pure Oil / 100ml</p>
-        <p class="cta-plan-intro">買い方は2通り。<br />おトクな定期便か、1本ずつの通常購入から選べます。</p>
-        <div class="cta-pricing-wrap fade-in">
-          <!-- 定期便 (強調) -->
-          <div class="cta-plan cta-plan-subscription" id="cta-plan-subscription">
-            <div class="cta-plan-badge">✦ いちばん人気</div>
-            <p class="cta-plan-label">定期便</p>
-            <p class="cta-plan-price" id="cta-price-subscription">¥7,000<span style="font-size:0.68rem; color:var(--text-light); margin-left:0.2rem;">（税込）</span></p>
-            <p class="cta-plan-saving" id="cta-saving-note">通常購入より ¥700 お得</p>
-            <p class="cta-scent-pick">香りを選んで定期便を始める</p>
-            <div class="cta-scent-btns">
-              <a href="https://proteaoil.stores.jp/items/69a8ee9201165d6419933179" target="_blank" rel="noopener noreferrer" class="btn-primary-cta" data-plan="subscription">グレープフルーツ</a>
-              <a href="https://proteaoil.stores.jp/items/69a8ed079d7c8c52313aa82d" target="_blank" rel="noopener noreferrer" class="btn-primary-cta" data-plan="subscription">ベルガモット</a>
-            </div>
-            <p class="cta-plan-cancel-note">いつでも解約できます</p>
-          </div>
-          <!-- 通常購入 (サブ) -->
-          <div class="cta-plan cta-plan-single" id="cta-plan-single">
-            <p class="cta-plan-label">通常購入</p>
-            <p class="cta-plan-price" id="cta-price-single">¥7,700<span style="font-size:0.68rem; color:var(--text-light); margin-left:0.2rem;">（税込）</span></p>
-            <p style="font-size:0.7rem; color:var(--text-light); margin-bottom:1.5rem; letter-spacing:0.05em;">まずは1本からお試し</p>
-            <p class="cta-scent-pick">香りを選んで購入する</p>
-            <div class="cta-scent-btns">
-              <a href="https://proteaoil.stores.jp/items/69c3fe74a6f4f81d0337252c" target="_blank" rel="noopener noreferrer" class="btn-outline-cta" data-plan="single">グレープフルーツ</a>
-              <a href="https://proteaoil.stores.jp/items/695204112e1f471e09d0887a" target="_blank" rel="noopener noreferrer" class="btn-outline-cta" data-plan="single">ベルガモット</a>
-            </div>
+      <div class="shop fade-in" id="shop">
+        <div class="shop-step">
+          <p class="shop-step-title"><span class="shop-step-num">1</span>香りを選ぶ</p>
+          <div class="shop-scents" role="radiogroup" aria-label="香り">
+            <button type="button" class="shop-option shop-scent is-selected" role="radio" aria-checked="true" data-scent="grapefruit">
+              <span class="shop-scent-img"><span class="shop-new">NEW</span><img src="images/scent-grapefruit.jpg" alt="" width="720" height="720" loading="lazy" /></span>
+              <span class="shop-scent-name">グレープフルーツ</span>
+              <span class="shop-scent-desc">明るくすっきり。朝のケアに。</span>
+              <span class="shop-stock" data-stock="grapefruit"></span>
+            </button>
+            <button type="button" class="shop-option shop-scent" role="radio" aria-checked="false" data-scent="bergamot">
+              <span class="shop-scent-img"><img src="images/scent-bergamot.jpg" alt="" width="720" height="720" loading="lazy" /></span>
+              <span class="shop-scent-name">ベルガモット</span>
+              <span class="shop-scent-desc">落ち着いた上品な柑橘。夜のひとときに。</span>
+              <span class="shop-stock" data-stock="bergamot"></span>
+            </button>
           </div>
         </div>
-        <p style="font-size:0.68rem; color:var(--text-light); text-align:center; margin-top:1.2rem; letter-spacing:0.04em;">※ ボタンを押すと、選んだ香り・プランの購入ページ（STORES）へ移動します。</p>
-        <div class="cta-notes" style="margin-top:1.5rem;">
-          <p id="cta-scent-status">✦ 香り：ベルガモット / グレープフルーツ（NEW）よりお選びください</p>
-          <p>✦ 現在 <strong style="color:var(--green-mid); font-weight:500;">通常販売中</strong>（ご注文後、順次発送いたします）</p>
-          <p>✦ 送料無料（通常購入は期間限定）</p>
-          <p>✦ 公式LINEご登録でクーポンコードをプレゼント</p>
+
+        <div class="shop-step">
+          <p class="shop-step-title"><span class="shop-step-num">2</span>買い方を選ぶ</p>
+          <div class="shop-plans" role="radiogroup" aria-label="買い方">
+            <button type="button" class="shop-option shop-plan is-selected" role="radio" aria-checked="true" data-plan="subscription">
+              <span class="shop-plan-badge">いちばん人気</span>
+              <span class="shop-plan-head">
+                <span class="shop-plan-name">定期便</span>
+                <span class="shop-plan-price"><span data-price="subscription">¥7,000</span><small>税込</small></span>
+              </span>
+              <span class="shop-plan-points">
+                <span>通常購入より ¥700 おトク</span>
+                <span>2ヶ月・3ヶ月ごとにお届け</span>
+                <span>送料無料・いつでも解約OK</span>
+              </span>
+              <span class="shop-stock" data-stock-plan="subscription"></span>
+            </button>
+            <button type="button" class="shop-option shop-plan" role="radio" aria-checked="false" data-plan="single">
+              <span class="shop-plan-head">
+                <span class="shop-plan-name">通常購入</span>
+                <span class="shop-plan-price"><span data-price="single">¥7,700</span><small>税込</small></span>
+              </span>
+              <span class="shop-plan-points">
+                <span>まずは1本から</span>
+                <span>今だけ送料無料</span>
+              </span>
+              <span class="shop-stock" data-stock-plan="single"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="shop-summary">
+          <p class="shop-summary-line" id="shop-summary" aria-live="polite">グレープフルーツ × 定期便<span class="shop-summary-price">¥7,000</span></p>
+          <a id="shop-buy" class="shop-buy" href="https://proteaoil.stores.jp/items/69a8ee9201165d6419933179" target="_blank" rel="noopener noreferrer">STORESで購入手続きへ</a>
+          <p class="shop-note">決済はSTORESのページで行います。定期便のお届けサイクルはSTORESで選べます。</p>
         </div>
       </div>
       <div class="cta-actions fade-in">
@@ -2539,7 +2886,7 @@
   <!-- ===== LINE SECTION ===== -->
   <section id="line-section">
     <div class="line-inner">
-      <span class="section-label" style="color:rgba(255,255,255,0.4);">Official LINE</span>
+      <span class="section-label" style="color:rgba(255,255,255,0.66);">Official LINE</span>
       <h2 class="line-title fade-in">公式LINEに登録して、<br />500円OFFクーポンをもらう</h2>
       <p class="line-body fade-in">再入荷のお知らせ、商品の使い方、日々のケアに役立つヒントなど、LINEでお届けしています。</p>
       <div class="line-perks fade-in">
@@ -2596,7 +2943,7 @@
             <span class="faq-toggle"></span>
           </button>
           <div class="faq-answer">
-            <div class="faq-answer-inner">PROTEAは少量生産・出来立て発送にこだわっているため、在庫状況により発送までお時間をいただく場合があります。最新の在庫状況・発送スケジュールは公式LINEおよびSTORES販売ページでご確認ください。</div>
+            <div class="faq-answer-inner">お支払い完了後、7日以内に発送いたします。PROTEAは少量生産・出来立て発送のため、8日以上たっても発送のお知らせが届かない場合は、STORESの問い合わせフォームからご連絡ください。</div>
           </div>
         </div>
         <div class="faq-item">
@@ -2617,6 +2964,33 @@
             <div class="faq-answer-inner">グレープフルーツの香りは、明るくすっきりした爽やかな香りで朝のケアにもぴったりです。今回新しく登場した香りです。ベルガモットの香りは、落ち着きのある上品な柑橘系の香りで、夜のリラックスタイムにもよく合います。どちらも同じ処方・品質ですので、お好みや使うシーンでお選びください。</div>
           </div>
         </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-question-text">定期便はいつでも解約できますか？</span>
+            <span class="faq-toggle"></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">はい。回数の縛りはなく、いつでもスキップ・解約できます。お届けのサイクルは「2ヶ月ごと」「3ヶ月ごと」から選べます。定期便のご購入には、ストアへの会員登録が必要です。</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-question-text">送料はかかりますか？</span>
+            <span class="faq-toggle"></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">定期便は送料無料でお届けします。通常購入も、現在は期間限定で送料無料です。</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-question-text">支払い方法は何が使えますか？</span>
+            <span class="faq-toggle"></span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">クレジットカード、コンビニ決済、銀行振込など、STORESの購入ページに表示される方法からお選びいただけます。定期便のお支払い方法は途中で変更できないため、ご購入時にお選びください。</div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -2632,7 +3006,7 @@
         <div>
           <p class="footer-col-title">Links</p>
           <div class="footer-links">
-            <a href="#testimonials">お客様の変化</a>
+            <a href="#testimonials">お客様の声</a>
             <a href="#product-intro">商品について</a>
             <a href="#how-to-use">使い方</a>
             <a href="#brand-story">ブランドストーリー</a>
@@ -2658,10 +3032,13 @@
 
   <script>
     // ===== HAMBURGER MENU =====
-    function toggleMenu() {
-      const nav = document.querySelector('.header-nav');
-      nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+    function toggleMenu(force) {
+      const header = document.getElementById('site-header');
+      const open = typeof force === 'boolean' ? force : !header.classList.contains('menu-open');
+      header.classList.toggle('menu-open', open);
+      document.querySelector('.hamburger').setAttribute('aria-expanded', open ? 'true' : 'false');
     }
+    document.querySelectorAll('.header-nav a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
 
     // ===== FAQ ACCORDION =====
     function toggleFaq(btn) {
@@ -2694,108 +3071,133 @@
   </script>
 
   <script>
-    // ===== LIVE STORES PRICE / STOCK SYNC =====
-    // Fetches /api/stores-status (a Vercel serverless function that reads
-    // the live proteaoil.stores.jp page) and overwrites the static
-    // price/stock text below with current values. If the request fails,
-    // or STORES changes their markup and nothing can be parsed, this
-    // silently leaves the static fallback text already in the page as-is.
+    // ===== PURCHASE SELECTOR + LIVE STORES STOCK =====
+    // Visitors pick a scent and a plan; the buy button then links straight to
+    // that STORES item. /api/stores-status (official STORES API) supplies live
+    // prices, sold-out state and a low-stock flag. If it fails, the static
+    // prices and links written in the HTML keep working.
     (function () {
-      function yen(n) { return '¥' + n.toLocaleString('ja-JP'); }
+      var ITEMS = {
+        grapefruit: { subscription: '69a8ee9201165d6419933179', single: '69c3fe74a6f4f81d0337252c' },
+        bergamot:   { subscription: '69a8ed079d7c8c52313aa82d', single: '695204112e1f471e09d0887a' }
+      };
+      var NAMES = { grapefruit: 'グレープフルーツ', bergamot: 'ベルガモット', subscription: '定期便', single: '通常購入' };
+      var price = { subscription: 7000, single: 7700 };
+      var stock = {}; // id -> { soldOut, lowStock, price }
+      var state = { scent: 'grapefruit', plan: 'subscription' };
+      var root = document.getElementById('shop');
+      if (!root) return;
+      var buy = document.getElementById('shop-buy');
+      var summary = document.getElementById('shop-summary');
 
-      function classify(name) {
-        return {
-          subscription: name.indexOf('定期便') !== -1,
-          is150: name.indexOf('150ml') !== -1,
-          grapefruit: name.indexOf('グレープフルーツ') !== -1,
-          bergamot: name.indexOf('ベルガモット') !== -1
-        };
-      }
+      function yen(n) { return '¥' + Number(n).toLocaleString('ja-JP'); }
+      function info(scent, plan) { return stock[ITEMS[scent][plan]] || {}; }
+      function priceOf(scent, plan) { var i = info(scent, plan); return i.price != null ? i.price : price[plan]; }
 
-      function pickForCard(items, wantSubscription) {
-        var candidates = items.filter(function (it) {
-          var c = classify(it.name);
-          return c.subscription === wantSubscription && !c.is150;
+      function render() {
+        root.querySelectorAll('[data-scent]').forEach(function (b) {
+          var on = b.dataset.scent === state.scent;
+          b.classList.toggle('is-selected', on);
+          b.setAttribute('aria-checked', on ? 'true' : 'false');
+          var i = info(b.dataset.scent, state.plan);
+          var badge = b.querySelector('.shop-stock');
+          badge.className = 'shop-stock' + (i.soldOut ? ' is-out' : '');
+          badge.textContent = i.soldOut ? 'この買い方は売り切れ' : (i.lowStock ? '残りわずか' : '');
         });
-        if (candidates.length === 0) return null;
-        var inStock = candidates.filter(function (it) { return !it.soldOut && it.price != null; });
-        if (inStock.length === 0) return { soldOut: true, price: null };
-        var preferred = inStock.filter(function (it) { return classify(it.name).grapefruit; })[0] || inStock[0];
-        return { soldOut: false, price: preferred.price };
-      }
-
-      function scentStatusText(items) {
-        var scents = [
-          { label: 'グレープフルーツ（NEW）', test: function (c) { return c.grapefruit; } },
-          { label: 'ベルガモット', test: function (c) { return c.bergamot; } }
-        ];
-        var parts = scents.map(function (s) {
-          var matches = items.filter(function (it) {
-            var c = classify(it.name);
-            return !c.is150 && s.test(c);
-          });
-          var inStock = matches.some(function (it) { return !it.soldOut; });
-          return s.label + (inStock ? '' : '（在庫切れ）');
+        root.querySelectorAll('[data-plan]').forEach(function (b) {
+          var plan = b.dataset.plan;
+          var on = plan === state.plan;
+          b.classList.toggle('is-selected', on);
+          b.setAttribute('aria-checked', on ? 'true' : 'false');
+          var i = info(state.scent, plan);
+          b.classList.toggle('is-soldout', !!i.soldOut);
+          var badge = b.querySelector('.shop-stock');
+          badge.className = 'shop-stock' + (i.soldOut ? ' is-out' : '');
+          badge.textContent = i.soldOut ? '売り切れ中' : (i.lowStock ? '残りわずか' : '');
+          var p = b.querySelector('[data-price]');
+          if (p) p.textContent = yen(priceOf(state.scent, plan));
         });
-        return '✦ 香り：' + parts.join(' / ') + 'よりお選びください';
+        var cur = info(state.scent, state.plan);
+        summary.innerHTML = NAMES[state.scent] + ' × ' + NAMES[state.plan] +
+          '<span class="shop-summary-price">' + yen(priceOf(state.scent, state.plan)) + '</span>';
+        buy.href = 'https://proteaoil.stores.jp/items/' + ITEMS[state.scent][state.plan];
+        buy.classList.toggle('is-disabled', !!cur.soldOut);
+        buy.setAttribute('aria-disabled', cur.soldOut ? 'true' : 'false');
+        buy.textContent = cur.soldOut ? 'この組み合わせは売り切れ中です' : 'STORESで購入手続きへ';
       }
 
-      function renderPrice(el, result) {
-        if (!el || !result) return;
-        if (result.soldOut || result.price == null) {
-          el.innerHTML = 'SOLD OUT';
-          return;
-        }
-        el.innerHTML = yen(result.price) + '<span style="font-size:0.68rem; color:var(--text-light); margin-left:0.2rem;">（税込）</span>';
-      }
+      root.addEventListener('click', function (e) {
+        var b = e.target.closest('.shop-option');
+        if (!b) return;
+        if (b.dataset.scent) state.scent = b.dataset.scent;
+        if (b.dataset.plan) state.plan = b.dataset.plan;
+        render();
+      });
+      // Arrow keys move between options inside each radio group.
+      root.querySelectorAll('[role="radiogroup"]').forEach(function (g) {
+        g.addEventListener('keydown', function (e) {
+          if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
+          var opts = Array.prototype.slice.call(g.querySelectorAll('.shop-option'));
+          var i = opts.indexOf(document.activeElement);
+          var next = opts[(i + (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? opts.length - 1 : 1)) % opts.length];
+          e.preventDefault(); next.focus(); next.click();
+        });
+      });
 
       fetch('/api/stores-status')
         .then(function (r) { return r.json(); })
         .then(function (data) {
-          var items = data && data.items;
-          if (!items || items.length === 0) return;
-
-          var sub = pickForCard(items, true);
-          var single = pickForCard(items, false);
-
-          var priceSubEl = document.getElementById('cta-price-subscription');
-          var priceSingleEl = document.getElementById('cta-price-single');
-          var savingEl = document.getElementById('cta-saving-note');
-          var scentEl = document.getElementById('cta-scent-status');
-
-          renderPrice(priceSubEl, sub);
-          renderPrice(priceSingleEl, single);
-
-          // Each buy button links to one STORES item page: mark it sold out
-          // when that exact item (matched by the id in its URL) is sold out.
-          var soldOutIds = {};
-          items.forEach(function (it) { if (it.soldOut) soldOutIds[it.id] = true; });
-          document.querySelectorAll('a[href*="proteaoil.stores.jp/items/"]').forEach(function (b) {
-            var id = b.getAttribute('href').split('/items/')[1];
-            if (id && soldOutIds[id.split(/[?#]/)[0]]) {
-              b.textContent = b.hasAttribute('data-plan') ? b.textContent + '（売り切れ）' : '只今売り切れ中';
-              b.style.pointerEvents = 'none';
-              b.style.opacity = '0.5';
-            }
-          });
-
-          if (savingEl) {
-            if (sub && single && !sub.soldOut && !single.soldOut && sub.price != null && single.price != null) {
-              var diff = single.price - sub.price;
-              savingEl.textContent = diff > 0 ? ('通常購入より ' + yen(diff) + ' お得') : '';
-            } else {
-              savingEl.textContent = '';
+          var items = (data && data.items) || [];
+          if (!items.length) return;
+          items.forEach(function (it) { stock[it.id] = it; });
+          // Start on an in-stock combination if the default one is sold out.
+          if (info(state.scent, state.plan).soldOut) {
+            var combos = [['grapefruit','subscription'],['bergamot','subscription'],['grapefruit','single'],['bergamot','single']];
+            for (var k = 0; k < combos.length; k++) {
+              if (!info(combos[k][0], combos[k][1]).soldOut) { state.scent = combos[k][0]; state.plan = combos[k][1]; break; }
             }
           }
-
-          if (scentEl) {
-            scentEl.textContent = scentStatusText(items);
-          }
+          // The new-product button links to grapefruit single: send it to the selector if that is sold out.
+          var np = document.querySelector('a[href$="69c3fe74a6f4f81d0337252c"]:not(#shop-buy)');
+          if (np && info('grapefruit', 'single').soldOut) { np.href = '#cta'; np.removeAttribute('target'); }
+          render();
         })
-        .catch(function () {
-          // Network error, or /api/stores-status not deployed yet:
-          // keep whatever static text is already in the page.
-        });
+        .catch(function () { /* keep static prices and links */ });
+      render();
+    })();
+  </script>
+  <!-- ===== STICKY CTA (mobile) ===== -->
+  <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+    <div class="sticky-cta-info">
+      <span class="sticky-cta-price">Botanical Pure Oil</span>
+      <span class="sticky-cta-note">2つの香りから選べます</span>
+    </div>
+    <a href="#cta" class="sticky-cta-btn" tabindex="-1">購入する</a>
+  </div>
+  <script>
+    // Show the mobile buy bar once the hero buttons scroll away; hide it again
+    // while the price cards themselves are on screen.
+    (function () {
+      var bar = document.getElementById('sticky-cta');
+      var heroActions = document.getElementById('hero-actions');
+      var cta = document.getElementById('cta');
+      if (!bar || !heroActions || !cta) return;
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var vh = window.innerHeight;
+        var pastHero = heroActions.getBoundingClientRect().bottom < 0;
+        var c = cta.getBoundingClientRect();
+        var ctaOnScreen = c.top < vh * 0.7 && c.bottom > vh * 0.3;
+        var show = pastHero && !ctaOnScreen;
+        bar.classList.toggle('is-shown', show);
+        bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        bar.querySelector('a').tabIndex = show ? 0 : -1;
+      }
+      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
     })();
   </script>
 </body>

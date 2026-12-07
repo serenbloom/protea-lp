@@ -18,6 +18,8 @@
 
 const STORES_ITEMS_URL =
   "https://api.stores.dev/retail/202211/items?status=shown&limit=100";
+// Show "残りわずか" when this many units or fewer are left.
+const LOW_STOCK_MAX = 3;
 
 function toSummary(item) {
   const variations = Array.isArray(item.variations) ? item.variations : [];
@@ -25,11 +27,20 @@ function toSummary(item) {
   const soldOut =
     variations.length > 0 &&
     variations.every((v) => v.quantity !== null && v.quantity <= 0);
+  // Low stock: every variation has a known, small quantity left. Only this
+  // flag goes to the page, never the count itself.
+  const counts = variations.map((v) => v.quantity);
+  const lowStock =
+    !soldOut &&
+    counts.length > 0 &&
+    counts.every((q) => q !== null) &&
+    counts.reduce((sum, q) => sum + Math.max(q, 0), 0) <= LOW_STOCK_MAX;
   return {
     id: item.id,
     name: String(item.name || "").replace(/\s+/g, " ").trim(),
     price: typeof item.price === "number" ? item.price : null,
     soldOut,
+    lowStock,
   };
 }
 
