@@ -10,7 +10,13 @@
   <meta property="og:title" content="PROTEA | 植物オイルで肌を整える。" />
   <meta property="og:description" content="ベタつかずすっとなじむ植物オイル。顔・髪・からだをひとつで整える。" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://proteaoil.stores.jp/" />
+  <meta property="og:url" content="https://protea-lp.vercel.app/" />
+  <meta property="og:image" content="https://protea-lp.vercel.app/images/ogp.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="PROTEA" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1365,7 +1371,7 @@
     /* 通常購入カード：同じ白ベース・細いボーダー */
     .cta-plan-single {
       background: var(--white);
-      border: 1px solid var(--border);
+      border: 1px solid var(--green-deep);
       flex: 1;
     }
     .cta-plan-badge {
@@ -1394,7 +1400,8 @@
     .cta-plan-single .cta-plan-label {
       font-size: 0.75rem;
       letter-spacing: 0.18em;
-      color: var(--text-light);
+      color: var(--green-deep);
+      font-weight: 500;
       margin-bottom: 0.8rem;
     }
     /* 定期便価格（大きく） */
@@ -1408,8 +1415,8 @@
     /* 通常購入価格（小さく） */
     .cta-plan-single .cta-plan-price {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.9rem;
-      color: var(--text-mid);
+      font-size: 2.2rem;
+      color: var(--green-deep);
       line-height: 1;
       margin-bottom: 1.5rem;
     }
@@ -1437,16 +1444,35 @@
     /* 通常購入ボタン */
     .cta-plan-single .btn-outline-cta {
       display: block;
-      font-size: 0.75rem;
-      padding: 0.75rem 1.5rem;
-      border: 1px solid var(--border);
-      color: var(--text-mid);
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 1rem 1.5rem;
+      border: 1px solid var(--green-deep);
+      background: var(--green-deep);
+      color: var(--white);
       letter-spacing: 0.1em;
       text-decoration: none;
       transition: all 0.3s;
       width: 100%;
     }
-    .cta-plan-single .btn-outline-cta:hover { border-color: var(--green-deep); color: var(--green-deep); }
+    .cta-plan-single .btn-outline-cta:hover { background: var(--white); color: var(--green-deep); }
+    .cta-plan-intro {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.9rem;
+      color: var(--green-deep);
+      letter-spacing: 0.06em;
+      text-align: center;
+      margin-top: 1.8rem;
+    }
+    .cta-scent-pick {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.6rem;
+    }
+    .cta-scent-btns { display: flex; flex-direction: column; gap: 0.6rem; }
+    .cta-scent-btns a { letter-spacing: 0.06em; padding-left: 0.8rem; padding-right: 0.8rem; text-align: center; }
     .cta-plan-cancel-note {
       font-size: 0.63rem;
       color: var(--text-light);
@@ -1457,6 +1483,7 @@
       .cta-pricing-wrap { flex-direction: column-reverse; gap: 1rem; }
       .cta-plan { min-width: unset; }
       .cta-plan-subscription .cta-plan-price { font-size: 2.2rem; }
+      .cta-scent-btns a { letter-spacing: 0.02em; padding-left: 0.4rem; padding-right: 0.4rem; white-space: nowrap; }
     }
 
     /* ===== HERO 2段目 ===== */
@@ -1845,7 +1872,7 @@
       <a href="#brand-story">ブランドストーリー</a>
       <a href="#new-product" style="color:var(--gold);">NEW</a>
       <a href="#faq">FAQ</a>
-      <a href="https://proteaoil.stores.jp/" target="_blank" rel="noopener noreferrer" class="header-cta">購入する</a>
+      <a href="#cta" class="header-cta">購入する</a>
     </nav>
     <button class="hamburger" aria-label="メニュー" onclick="toggleMenu()">
       <span></span><span></span><span></span>
@@ -1881,9 +1908,9 @@
         </ul>
       </div>
       <div class="hero-actions">
-        <a href="https://proteaoil.stores.jp/" target="_blank" rel="noopener noreferrer" class="btn-primary">今すぐ購入する</a>
+        <a href="#cta" class="btn-primary">今すぐ購入する</a>
         <a href="#product-intro" class="btn-outline">商品を詳しく見る</a>
-        <span class="hero-note">送料全国一律 / 数量限定販売</span>
+        <span class="hero-note">送料無料 / 数量限定販売</span>
       </div>
     </div>
     <div class="hero-image">
@@ -2036,7 +2063,7 @@
             <span class="product-tag">100ml</span>
             <span class="product-tag">ベルガモット / グレープフルーツ</span>
           </div>
-          <a href="https://proteaoil.stores.jp/" target="_blank" rel="noopener noreferrer" class="btn-primary">購入ページへ</a>
+          <a href="#cta" class="btn-primary">購入ページへ</a>
         </div>
       </div>
     </div>
@@ -2227,7 +2254,7 @@
           </div>
           <div class="how-card-body">
             <div class="how-step-item"><span class="how-step-dot"></span><span>ハンドクリームの代わりに、手全体になじませます。</span></div>
-            <div class="how-step-item"><span class="how-step-dot"></span><span>爪の際まで少量をなじませると、乾燥や割れを防ぎます。</span></div>
+            <div class="how-step-item"><span class="how-step-dot"></span><span>爪の際まで少量をなじませると、爪にうるおいを与え、すこやかに保ちます。</span></div>
             <p class="how-note-text">べたつかないからケアのあとすぐ家事もできます。</p>
           </div>
         </div>
@@ -2257,7 +2284,7 @@
             <span class="new-product-highlight">変わらぬ処方・植物オイルの質感</span>
             <span class="new-product-highlight">数量限定・お早めに</span>
           </div>
-          <a href="https://proteaoil.stores.jp/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:var(--gold); border-color:var(--gold);">新商品を購入する</a>
+          <a href="https://proteaoil.stores.jp/items/69c3fe74a6f4f81d0337252c" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:var(--gold); border-color:var(--gold);">新商品を購入する</a>
         </div>
         <img src="images/5Z2A9352.jpg" alt="PROTEA グレープフルーツの香り 新パッケージ" class="new-product-img fade-in fade-in-delay-1" />
       </div>
@@ -2389,8 +2416,8 @@
         </div>
         <div class="value-reason">
           <div class="value-reason-num">04</div>
-          <h3 class="value-reason-title">同等品の約5分の1の価格</h3>
-          <p class="value-reason-body">デパコスブランドのマルチオイルと同等の植物オイルを使用（参考価格比）。その価格差、約5分の1。PROTEAが¥7,700で届けられる理由があります。</p>
+          <h3 class="value-reason-title">一本で済むから、続けやすい</h3>
+          <p class="value-reason-body">顔・髪・からだを一本でまかなえるから、アイテムをいくつも揃える必要がありません。毎日たっぷり使っていただくための価格設計です。</p>
         </div>
       </div>
     </div>
@@ -2403,7 +2430,7 @@
       <span class="section-label fade-in">More Uses</span>
       <h2 class="section-title fade-in">一本で、あらゆる場面へ。</h2>
       <p class="section-subtitle fade-in">
-        植物由来100%の処方だから、<br />ライフステージを問わず、家族みんなで使えます。
+        植物由来の成分を中心にした処方だから、<br />ライフステージを問わず、家族みんなで使えます。
       </p>
       <img src="images/131A1745.jpg" alt="一本で、あらゆる場面へ" class="multi-use-image fade-in" />
       <div class="multi-list">
@@ -2441,7 +2468,7 @@
             <span class="multi-row-tag">Hand &amp; Nail</span>
             <h3 class="multi-row-title">ネイルケア・<br />ハンドケアにも</h3>
           </div>
-          <p class="multi-row-body">ハンドクリームの代わりに手全体に。爪の際まで少量なじませると、乾燥や割れを防ぎます。べたつかないからケアのあとすぐ家事もできます。</p>
+          <p class="multi-row-body">ハンドクリームの代わりに手全体に。爪の際まで少量なじませると、爪にうるおいを与え、すこやかに保ちます。べたつかないからケアのあとすぐ家事もできます。</p>
         </div>
 
         <div class="multi-row fade-in">
@@ -2468,6 +2495,7 @@
       <div class="cta-product-info fade-in">
         <p class="cta-product-name">ボタニカルピュアオイル</p>
         <p class="cta-product-volume">Botanical Pure Oil / 100ml</p>
+        <p class="cta-plan-intro">買い方は2通り。<br />おトクな定期便か、1本ずつの通常購入から選べます。</p>
         <div class="cta-pricing-wrap fade-in">
           <!-- 定期便 (強調) -->
           <div class="cta-plan cta-plan-subscription" id="cta-plan-subscription">
@@ -2475,7 +2503,11 @@
             <p class="cta-plan-label">定期便</p>
             <p class="cta-plan-price" id="cta-price-subscription">¥7,000<span style="font-size:0.68rem; color:var(--text-light); margin-left:0.2rem;">（税込）</span></p>
             <p class="cta-plan-saving" id="cta-saving-note">通常購入より ¥700 お得</p>
-            <a href="https://proteaoil.stores.jp/" target="_blank" rel="noopener noreferrer" class="btn-primary-cta" id="cta-btn-subscription">定期便で購入する</a>
+            <p class="cta-scent-pick">香りを選んで定期便を始める</p>
+            <div class="cta-scent-btns">
+              <a href="https://proteaoil.stores.jp/items/69a8ee9201165d6419933179" target="_blank" rel="noopener noreferrer" class="btn-primary-cta" data-plan="subscription">グレープフルーツ</a>
+              <a href="https://proteaoil.stores.jp/items/69a8ed079d7c8c52313aa82d" target="_blank" rel="noopener noreferrer" class="btn-primary-cta" data-plan="subscription">ベルガモット</a>
+            </div>
             <p class="cta-plan-cancel-note">いつでも解約できます</p>
           </div>
           <!-- 通常購入 (サブ) -->
@@ -2483,14 +2515,18 @@
             <p class="cta-plan-label">通常購入</p>
             <p class="cta-plan-price" id="cta-price-single">¥7,700<span style="font-size:0.68rem; color:var(--text-light); margin-left:0.2rem;">（税込）</span></p>
             <p style="font-size:0.7rem; color:var(--text-light); margin-bottom:1.5rem; letter-spacing:0.05em;">まずは1本からお試し</p>
-            <a href="https://proteaoil.stores.jp/" target="_blank" rel="noopener noreferrer" class="btn-outline-cta" id="cta-btn-single">通常購入はこちら</a>
+            <p class="cta-scent-pick">香りを選んで購入する</p>
+            <div class="cta-scent-btns">
+              <a href="https://proteaoil.stores.jp/items/69c3fe74a6f4f81d0337252c" target="_blank" rel="noopener noreferrer" class="btn-outline-cta" data-plan="single">グレープフルーツ</a>
+              <a href="https://proteaoil.stores.jp/items/695204112e1f471e09d0887a" target="_blank" rel="noopener noreferrer" class="btn-outline-cta" data-plan="single">ベルガモット</a>
+            </div>
           </div>
         </div>
-        <p style="font-size:0.68rem; color:var(--text-light); text-align:center; margin-top:1.2rem; letter-spacing:0.04em;">※ どちらのボタンも購入ページへ移動します。ご購入時にプランをお選びください。</p>
+        <p style="font-size:0.68rem; color:var(--text-light); text-align:center; margin-top:1.2rem; letter-spacing:0.04em;">※ ボタンを押すと、選んだ香り・プランの購入ページ（STORES）へ移動します。</p>
         <div class="cta-notes" style="margin-top:1.5rem;">
           <p id="cta-scent-status">✦ 香り：ベルガモット / グレープフルーツ（NEW）よりお選びください</p>
           <p>✦ 現在 <strong style="color:var(--green-mid); font-weight:500;">通常販売中</strong>（ご注文後、順次発送いたします）</p>
-          <p>✦ 送料全国一律</p>
+          <p>✦ 送料無料（通常購入は期間限定）</p>
           <p>✦ 公式LINEご登録でクーポンコードをプレゼント</p>
         </div>
       </div>
@@ -2726,22 +2762,22 @@
           var priceSingleEl = document.getElementById('cta-price-single');
           var savingEl = document.getElementById('cta-saving-note');
           var scentEl = document.getElementById('cta-scent-status');
-          var btnSub = document.getElementById('cta-btn-subscription');
-          var btnSingle = document.getElementById('cta-btn-single');
 
           renderPrice(priceSubEl, sub);
           renderPrice(priceSingleEl, single);
 
-          if (sub && sub.soldOut && btnSub) {
-            btnSub.textContent = '只今売り切れ中';
-            btnSub.style.pointerEvents = 'none';
-            btnSub.style.opacity = '0.5';
-          }
-          if (single && single.soldOut && btnSingle) {
-            btnSingle.textContent = '只今売り切れ中';
-            btnSingle.style.pointerEvents = 'none';
-            btnSingle.style.opacity = '0.5';
-          }
+          // Each buy button links to one STORES item page: mark it sold out
+          // when that exact item (matched by the id in its URL) is sold out.
+          var soldOutIds = {};
+          items.forEach(function (it) { if (it.soldOut) soldOutIds[it.id] = true; });
+          document.querySelectorAll('a[href*="proteaoil.stores.jp/items/"]').forEach(function (b) {
+            var id = b.getAttribute('href').split('/items/')[1];
+            if (id && soldOutIds[id.split(/[?#]/)[0]]) {
+              b.textContent = b.hasAttribute('data-plan') ? b.textContent + '（売り切れ）' : '只今売り切れ中';
+              b.style.pointerEvents = 'none';
+              b.style.opacity = '0.5';
+            }
+          });
 
           if (savingEl) {
             if (sub && single && !sub.soldOut && !single.soldOut && sub.price != null && single.price != null) {

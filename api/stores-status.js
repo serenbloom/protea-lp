@@ -1,77 +1,70 @@
 // /api/stores-status.js
-// Vercel Serverless Function: fetches the live STORES product page for PROTEA
-// and returns a small, parsed JSON summary of price / stock per item.
-// No external dependencies (plain regex parsing) so this deploys with
-// zero build step on a static Vercel project.
+// Vercel Serverless Function: reads PROTEA's items from the official
+// STORES API (private-app credential) and returns a small JSON summary of
+// price / stock per item. No external dependencies.
 //
-// Response shape:
+// Setup: put the STORES credential in the Vercel environment variable
+// STORES_API_TOKEN. Never write the credential in this file or in index.html:
+// it can read orders and customer data, not just items.
+// API docs: https://heyinc.github.io/retail-api-docs/202211.html
+//
+// Response shape (only public product info is returned, never stock counts):
 // {
-//   "updatedAt": "2026-09-17T12:00:00.000Z",
+//   "updatedAt": "2026-12-07T12:00:00.000Z",
 //   "items": [
 //     { "id": "...", "name": "...", "price": 7700, "soldOut": false }
 //   ]
 // }
 
-const STORES_URL = "https://proteaoil.stores.jp/";
+const STORES_ITEMS_URL =
+  "https://api.stores.dev/retail/202211/items?status=shown&limit=100";
 
-// Matches each <li id="..." ... class="...c-itemList__item...">...</li> block
-const ITEM_BLOCK_RE =
-  /<li id="([0-9a-f]+)"[^>]*class="([^"]*c-itemList__item[^"]*)"[^>]*>([\s\S]*?)<\/li>/g;
-const NAME_RE = /class="c-itemList__item-name"[^>]*>\s*([^<]+?)\s*</;
-const PRICE_RE = /class="c-itemList__item-price-number"[^>]*aria-label="([0-9,]+)円"/;
-
-function parseItems(html) {
-  const items = [];
-  let match;
-  while ((match = ITEM_BLOCK_RE.exec(html)) !== null) {
-    const [, id, classAttr, inner] = match;
-    const nameMatch = NAME_RE.exec(inner);
-    if (!nameMatch) continue;
-    const name = nameMatch[1].trim();
-    const soldOut = /is-sold-out/.test(classAttr) || /c-itemList__item-sold/.test(inner);
-    const priceMatch = PRICE_RE.exec(inner);
-    const price = priceMatch ? parseInt(priceMatch[1].replace(/,/g, ""), 10) : null;
-    items.push({ id, name, price, soldOut });
-  }
-  return items;
+function toSummary(item) {
+  const variations = Array.isArray(item.variations) ? item.variations : [];
+  // quantity: null means "unlimited stock" in the STORES API.
+  const soldOut =
+    variations.length > 0 &&
+    variations.every((v) => v.quantity !== null && v.quantity <= 0);
+  return {
+    id: item.id,
+    name: String(item.name || "").replace(/\s+/g, " ").trim(),
+    price: typeof item.price === "number" ? item.price : null,
+    soldOut,
+  };
 }
 
 module.exports = async (req, res) => {
   // Cache at Vercel's edge for 30 min, serve stale for up to 2h while revalidating,
-  // so we don't hit STORES on every single pageview.
+  // so we don't hit STORES on every single pageview (limit: ~60 req/min per token).
   res.setHeader(
     "Cache-Control",
     "public, s-maxage=1800, stale-while-revalidate=7200"
   );
-  res.setHeader("Access-Control-Allow-Origin", "*");
+
+  const token = process.env.STORES_API_TOKEN;
+  if (!token) {
+    // Not configured yet: the page keeps the static prices written in index.html.
+    res.status(200).json({
+      updatedAt: new Date().toISOString(),
+      items: [],
+      error: "STORES_API_TOKEN is not set",
+    });
+    return;
+  }
 
   try {
-    const upstream = await fetch(STORES_URL, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
-        Accept:
-          "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-        "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
-      },
+    const upstream = await fetch(STORES_ITEMS_URL, {
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
     });
     if (!upstream.ok) {
-      throw new Error(`STORES responded ${upstream.status}`);
+      throw new Error(`STORES API responded ${upstream.status}`);
     }
-    const html = await upstream.text();
-    const items = parseItems(html);
-
-    if (items.length === 0) {
-      // Parsing likely broke because STORES changed their markup.
-      // Return a 200 with an empty list rather than an error so the
-      // client-side script can quietly fall back to the static prices
-      // already written into the page.
-      res.status(200).json({ updatedAt: new Date().toISOString(), items: [] });
-      return;
-    }
-
+    const data = await upstream.json();
+    const items = (Array.isArray(data.items) ? data.items : []).map(toSummary);
     res.status(200).json({ updatedAt: new Date().toISOString(), items });
   } catch (err) {
+    // Return 200 with an empty list so the page quietly falls back to the
+    // static prices already written into index.html.
     res.status(200).json({
       updatedAt: new Date().toISOString(),
       items: [],
