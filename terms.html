@@ -14,7 +14,7 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Noto Sans JP', sans-serif;
-      font-weight: 300;
+      font-weight: 400;
       color: #1a1a18;
       background: #FAFAF7;
       line-height: 1.8;
@@ -31,9 +31,17 @@
       --gold-light:  #E8D4B5;
       --text:        #1a1a18;
       --text-mid:    #4A4A46;
-      --text-light:  #8A8A82;
+      --text-light:  #66665F;
       --white:       #FFFFFF;
       --border:      rgba(43,61,44,0.12);
+      --gold-ink:    #85663A;
+
+      /* Same type roles as index.html */
+      --fs-h2:   clamp(1.75rem, 3.4vw, 2.75rem);
+      --fs-h3:   clamp(1.25rem, 1.6vw, 1.375rem);
+      --fs-body: 1.0625rem;
+      --fs-sub:  1rem;
+      --fs-note: 0.875rem;
     }
 
     /* HEADER */
@@ -57,7 +65,7 @@
       color: var(--green-deep);
     }
     .header-back {
-      font-size: 0.78rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.12em;
       color: var(--text-mid);
       display: flex;
@@ -81,22 +89,22 @@
     }
     .page-label {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.72rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-ink);
       display: block;
       margin-bottom: 1rem;
     }
     .page-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-size: var(--fs-h2);
       font-weight: 300;
       color: var(--green-deep);
       margin-bottom: 1rem;
     }
     .page-date {
-      font-size: 0.78rem;
+      font-size: var(--fs-note);
       color: var(--text-light);
       letter-spacing: 0.1em;
     }
@@ -108,7 +116,7 @@
       padding: 5rem 2rem 8rem;
     }
     .page-intro {
-      font-size: 0.88rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2.2;
       padding: 2rem;
@@ -124,7 +132,7 @@
     .policy-section:last-child { border-bottom: none; }
     .policy-section h2 {
       font-family: 'Noto Serif JP', serif;
-      font-size: 1rem;
+      font-size: var(--fs-h3);
       font-weight: 400;
       color: var(--green-deep);
       margin-bottom: 1.2rem;
@@ -141,7 +149,7 @@
       flex-shrink: 0;
     }
     .policy-section p {
-      font-size: 0.85rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2.2;
       margin-bottom: 0.8rem;
@@ -151,7 +159,7 @@
       margin: 0.6rem 0 0.8rem;
     }
     .policy-section li {
-      font-size: 0.85rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2;
       margin-bottom: 0.3rem;
@@ -163,7 +171,7 @@
       margin-top: 1rem;
     }
     .contact-box p {
-      font-size: 0.85rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2;
       margin: 0;
@@ -172,7 +180,7 @@
       margin-top: 4rem;
       padding-top: 2rem;
       border-top: 1px solid var(--border);
-      font-size: 0.78rem;
+      font-size: var(--fs-note);
       color: var(--text-light);
       line-height: 2;
     }
@@ -180,7 +188,7 @@
     /* FOOTER */
     footer {
       background: #1a1a18;
-      color: rgba(255,255,255,0.5);
+      color: rgba(255,255,255,0.65);
       padding: 2.5rem 2rem;
       text-align: center;
     }
@@ -200,21 +208,37 @@
       margin-bottom: 1.5rem;
     }
     .footer-links a {
-      font-size: 0.75rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.1em;
-      color: rgba(255,255,255,0.4);
+      color: rgba(255,255,255,0.7);
       transition: color 0.2s;
     }
     .footer-links a:hover { color: rgba(255,255,255,0.8); }
     .footer-copy {
-      font-size: 0.72rem;
+      font-size: var(--fs-note);
       font-family: 'Cormorant Garamond', serif;
       letter-spacing: 0.1em;
     }
 
     @media (max-width: 640px) {
-      .page-content { padding: 3rem 1.5rem 5rem; }
+      :root { --fs-h2: clamp(1.5rem, 7.5vw, 1.75rem); }
+      header { padding: 1rem 1.25rem; }
+      .header-logo { font-size: 1.35rem; }
+      .page-hero { padding: 3.5rem 1.25rem 3rem; }
+      .page-content { padding: 3rem 1.25rem 5rem; }
+      .page-intro, .contact-box { padding: 1.5rem 1.25rem; }
+      .footer-links { gap: 0.75rem 1.5rem; }
     }
+    /* Headings break only at punctuation or the <wbr> phrase marks. */
+    h1, h2 { line-height: 1.5; }
+    h1, h2, .header-back, .footer-links a {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    .header-back { letter-spacing: 0.04em; white-space: nowrap; }
+    .page-label { letter-spacing: 0.18em; }
+    :is(p, li) { text-wrap: pretty; }
   </style>
 </head>
 <body>
@@ -236,12 +260,12 @@
     </p>
 
     <div class="policy-section">
-      <h2 data-num="01">適用範囲</h2>
+      <h2 data-num="01"><span>適用範囲</span></h2>
       <p>本規約は、当ブランドのウェブサイト・STORES販売ページ・公式LINEアカウントを通じて提供するすべてのサービスおよび商品の購入に適用されます。</p>
     </div>
 
     <div class="policy-section">
-      <h2 data-num="02">商品の購入・予約販売について</h2>
+      <h2 data-num="02"><span>商品の購入・<wbr>予約販売に<wbr>ついて</span></h2>
       <p>当ブランドの商品は、STORESにて通常販売・予約販売・定期便の形式で販売しています。</p>
       <ul>
         <li>予約販売の場合、発送は在庫準備が整い次第順次行います。発送時期は公式LINEおよびSTORESページにてご案内します。</li>
@@ -251,7 +275,7 @@
     </div>
 
     <div class="policy-section">
-      <h2 data-num="03">価格・支払いについて</h2>
+      <h2 data-num="03"><span>価格・<wbr>支払いに<wbr>ついて</span></h2>
       <p>商品の価格は、表示価格（税込）のとおりです。</p>
       <ul>
         <li>通常販売価格：¥7,700（税込）</li>
@@ -263,7 +287,7 @@
     </div>
 
     <div class="policy-section">
-      <h2 data-num="04">キャンセル・返品・交換について</h2>
+      <h2 data-num="04"><span>キャンセル・<wbr>返品・<wbr>交換に<wbr>ついて</span></h2>
       <p>お客様都合によるキャンセル・返品・交換は、原則としてお受けできません。ただし、以下の場合はご対応いたします。</p>
       <ul>
         <li>商品に破損・汚損・誤送があった場合：到着後7日以内にご連絡ください。</li>
@@ -273,7 +297,7 @@
     </div>
 
     <div class="policy-section">
-      <h2 data-num="05">商品のご使用上の注意</h2>
+      <h2 data-num="05"><span>商品の<wbr>ご使用上の<wbr>注意</span></h2>
       <ul>
         <li>本商品は化粧品です。お肌に異常が生じた際はただちに使用をやめ、皮膚科専門医にご相談ください。</li>
         <li>傷・湿疹などの肌荒れのある部位へのご使用はお避けください。</li>
@@ -285,7 +309,7 @@
     </div>
 
     <div class="policy-section">
-      <h2 data-num="06">クーポン・特典について</h2>
+      <h2 data-num="06"><span>クーポン・<wbr>特典に<wbr>ついて</span></h2>
       <ul>
         <li>公式LINEご登録特典のクーポンは、記載の有効期限内にSTORESにてご使用ください。</li>
         <li>クーポンは1回のご注文につき1枚のみ有効です。他のクーポンとの併用はできません。</li>
@@ -295,12 +319,12 @@
     </div>
 
     <div class="policy-section">
-      <h2 data-num="07">知的財産権について</h2>
+      <h2 data-num="07"><span>知的財産権に<wbr>ついて</span></h2>
       <p>当ブランドのウェブサイト・公式SNS・公式LINEに掲載されているすべてのコンテンツ（文章・画像・ロゴ・デザイン等）の著作権は、当ブランドまたは正当な権利を有する第三者に帰属します。無断転載・複製・改変・商用利用を禁じます。</p>
     </div>
 
     <div class="policy-section">
-      <h2 data-num="08">禁止事項</h2>
+      <h2 data-num="08"><span>禁止事項</span></h2>
       <p>本サービスのご利用にあたり、以下の行為を禁止します。</p>
       <ul>
         <li>虚偽の情報を用いた購入・申込み</li>
@@ -312,7 +336,7 @@
     </div>
 
     <div class="policy-section">
-      <h2 data-num="09">免責事項</h2>
+      <h2 data-num="09"><span>免責事項</span></h2>
       <p>当ブランドは、以下の事項について責任を負いません。</p>
       <ul>
         <li>お客様の肌質・体質・健康状態による商品のご使用結果</li>
@@ -323,17 +347,17 @@
     </div>
 
     <div class="policy-section">
-      <h2 data-num="10">規約の変更</h2>
+      <h2 data-num="10"><span>規約の変更</span></h2>
       <p>当ブランドは、必要に応じて本規約を変更することがあります。変更後の規約はこのページにて公開します。重要な変更の場合は公式LINEにてお知らせします。変更後に本サービスをご利用いただいた場合、変更後の規約に同意したものとみなします。</p>
     </div>
 
     <div class="policy-section">
-      <h2 data-num="11">準拠法・管轄裁判所</h2>
+      <h2 data-num="11"><span>準拠法・<wbr>管轄裁判所</span></h2>
       <p>本規約は日本法に準拠します。本サービスに関連して紛争が生じた場合は、当ブランドの所在地を管轄する裁判所を第一審の専属的合意管轄裁判所とします。</p>
     </div>
 
     <div class="policy-section">
-      <h2 data-num="12">お問い合わせ</h2>
+      <h2 data-num="12"><span>お問い合わせ</span></h2>
       <p>本規約に関するお問い合わせは、下記よりご連絡ください。</p>
       <div class="contact-box">
         <p>

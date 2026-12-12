@@ -54,6 +54,16 @@
       --gold-ink:     #85663A;
       --white:        #FFFFFF;
       --border:       rgba(43,61,44,0.12);
+
+      /* Type roles. Floors follow common Japanese web practice (Digital Agency
+         Design System): body and UI 16px or more, side notes never under 14px. */
+      --fs-display: clamp(2rem, 10vw, 2.375rem);        /* hero: 38px on phones */
+      --fs-h2:      clamp(1.75rem, 3.4vw, 2.75rem);     /* section headings: 28-44px */
+      --fs-lead:    clamp(1.375rem, 2.2vw, 1.75rem);    /* statement lines: 22-28px */
+      --fs-h3:      clamp(1.25rem, 1.6vw, 1.375rem);    /* card headings: 20-22px */
+      --fs-body:    1.0625rem;                          /* 17px */
+      --fs-sub:     1rem;                               /* buttons, nav, support text: 16px */
+      --fs-note:    0.875rem;                           /* badges, fine print: 14px */
     }
 
     /* ===================== TYPOGRAPHY ===================== */
@@ -64,7 +74,7 @@
 
     .section-label {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.75rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--gold-ink);
@@ -73,13 +83,13 @@
     }
     .section-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-size: var(--fs-h2);
       font-weight: 300;
       color: var(--green-deep);
       line-height: 1.5;
     }
     .section-subtitle {
-      font-size: 0.9rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       margin-top: 1rem;
       line-height: 2;
@@ -104,7 +114,7 @@
       color: var(--white);
       font-family: 'Noto Sans JP', sans-serif;
       font-weight: 400;
-      font-size: 0.9rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.15em;
       padding: 1.1rem 3rem;
       border: 1px solid var(--green-deep);
@@ -121,7 +131,7 @@
       color: var(--green-deep);
       font-family: 'Noto Sans JP', sans-serif;
       font-weight: 400;
-      font-size: 0.9rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.15em;
       padding: 1.1rem 3rem;
       border: 1px solid var(--green-deep);
@@ -140,7 +150,7 @@
       color: var(--white);
       font-family: 'Noto Sans JP', sans-serif;
       font-weight: 500;
-      font-size: 0.9rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.1em;
       padding: 1rem 2.5rem;
       border-radius: 2px;
@@ -179,14 +189,14 @@
       gap: 2rem;
     }
     .header-nav a {
-      font-size: 0.875rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.12em;
       color: var(--text-mid);
       transition: color 0.2s;
     }
     .header-nav a:hover { color: var(--green-deep); }
     .header-nav .header-cta {
-      font-size: 0.875rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.15em;
       background: var(--green-deep);
       color: var(--white) !important;
@@ -234,7 +244,7 @@
     .hero-badge {
       display: inline-block;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.75rem;
+      font-size: var(--fs-note);
       letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--gold-ink);
@@ -245,7 +255,7 @@
     }
     .hero-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-size: var(--fs-display);
       font-weight: 300;
       color: var(--green-deep);
       line-height: 1.6;
@@ -257,7 +267,7 @@
       color: var(--gold);
     }
     .hero-desc {
-      font-size: 0.95rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2.1;
       margin-bottom: 2.5rem;
@@ -278,7 +288,7 @@
       padding-right: 1.5rem;
     }
     .hero-note {
-      font-size: 0.8rem;
+      font-size: var(--fs-note);
       color: var(--text-light);
       letter-spacing: 0.08em;
     }
@@ -320,7 +330,7 @@
       align-items: center;
       gap: 0.5rem;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.78rem;
+      font-size: var(--fs-note);
       letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--text-light);
@@ -346,7 +356,7 @@
       text-align: center;
     }
     #new-announcement p {
-      font-size: 0.9rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.18em;
       font-family: 'Cormorant Garamond', serif;
       font-weight: 300;
@@ -369,7 +379,7 @@
     }
     .problem-intro {
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-size: var(--fs-lead);
       font-weight: 300;
       color: var(--text);
       line-height: 2;
@@ -402,7 +412,7 @@
       color: var(--text-light);
     }
     .problem-text {
-      font-size: 0.9rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 1.8;
       text-wrap: pretty;
@@ -410,7 +420,7 @@
     .problem-closing {
       margin-top: 3rem;
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      font-size: var(--fs-lead);
       font-weight: 300;
       color: var(--green-deep);
       line-height: 1.8;
@@ -461,14 +471,14 @@
       margin-bottom: 0.2rem;
     }
     .product-intro-tagline {
-      font-size: 0.92rem;
+      font-size: var(--fs-sub);
       color: var(--gold-ink);
       letter-spacing: 0.2em;
       margin-bottom: 2rem;
       font-family: 'Cormorant Garamond', serif;
     }
     .product-intro-body {
-      font-size: 0.95rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2.2;
       margin-bottom: 2rem;
@@ -481,7 +491,7 @@
       margin-bottom: 2.5rem;
     }
     .product-tag {
-      font-size: 0.82rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.12em;
       padding: 0.4rem 1rem;
       border: 1px solid var(--green-light);
@@ -527,14 +537,14 @@
     .feature-icon svg { width: 100%; height: 100%; }
     .feature-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: 1.05rem;
+      font-size: var(--fs-h3);
       font-weight: 400;
       color: var(--green-deep);
       margin-bottom: 1rem;
       line-height: 1.5;
     }
     .feature-body {
-      font-size: 0.9rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2;
     }
@@ -556,7 +566,7 @@
     .how-item { text-align: center; }
     .how-step {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.8rem;
+      font-size: var(--fs-note);
       letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--gold-ink);
@@ -579,13 +589,13 @@
     }
     .how-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: 1rem;
+      font-size: var(--fs-h3);
       font-weight: 400;
       color: var(--green-deep);
       margin-bottom: 0.8rem;
     }
     .how-body {
-      font-size: 0.9rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2;
     }
@@ -619,7 +629,7 @@
     }
     .new-product-label {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.78rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--gold-light);
@@ -628,7 +638,7 @@
     }
     .new-product-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-size: var(--fs-h2);
       font-weight: 300;
       line-height: 1.6;
       margin-bottom: 1.5rem;
@@ -636,7 +646,7 @@
     }
     .new-product-title span { color: var(--gold-light); }
     .new-product-body {
-      font-size: 0.95rem;
+      font-size: var(--fs-body);
       line-height: 2.2;
       color: rgba(255,255,255,0.75);
       margin-bottom: 2rem;
@@ -652,7 +662,7 @@
       display: flex;
       align-items: center;
       gap: 1rem;
-      font-size: 0.92rem;
+      font-size: var(--fs-body);
       color: rgba(255,255,255,0.85);
     }
     .new-product-highlight::before {
@@ -714,18 +724,18 @@
     }
     .ingredient-name {
       font-family: 'Noto Serif JP', serif;
-      font-size: 0.9rem;
+      font-size: var(--fs-h3);
       font-weight: 400;
       color: var(--green-deep);
       margin-bottom: 0.6rem;
     }
     .ingredient-desc {
-      font-size: 0.875rem;
+      font-size: var(--fs-body);
       color: var(--text-light);
       line-height: 1.8;
     }
     .ingredients-note {
-      font-size: 0.875rem;
+      font-size: var(--fs-sub);
       color: var(--text-light);
       line-height: 2;
       max-width: 640px;
@@ -751,7 +761,6 @@
       padding: 2.5rem;
       border: 1px solid var(--border);
       overflow-wrap: break-word;
-      word-break: break-all;
       min-width: 0;
     }
     .testimonial-quote {
@@ -762,13 +771,13 @@
       margin-bottom: 1rem;
     }
     .testimonial-body {
-      font-size: 0.92rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2;
       margin-bottom: 1.5rem;
     }
     .testimonial-highlight {
-      font-size: 0.9rem;
+      font-size: var(--fs-h3);
       color: var(--green-deep);
       font-family: 'Noto Serif JP', serif;
       font-weight: 400;
@@ -776,7 +785,7 @@
       border-top: 1px solid #d0cfc8;
     }
     .testimonial-author {
-      font-size: 0.8rem;
+      font-size: var(--fs-note);
       color: var(--text-light);
       margin-top: 0.5rem;
       letter-spacing: 0.1em;
@@ -815,7 +824,7 @@
     }
     .story-content { }
     .story-body {
-      font-size: 0.95rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2.4;
       margin-top: 1.5rem;
@@ -825,7 +834,7 @@
     .story-signature {
       margin-top: 2.5rem;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem;
+      font-size: var(--fs-h3);
       font-style: italic;
       color: var(--green-deep);
     }
@@ -843,14 +852,14 @@
     }
     .cta-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-size: var(--fs-h2);
       font-weight: 300;
       color: var(--green-deep);
       line-height: 1.7;
       margin-bottom: 1.5rem;
     }
     .cta-body {
-      font-size: 0.95rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2.2;
       margin-bottom: 2.5rem;
@@ -881,13 +890,13 @@
       color: var(--green-deep);
     }
     .cta-price-tax {
-      font-size: 0.75rem;
+      font-size: var(--fs-note);
       color: var(--text-light);
       margin-left: 0.3rem;
     }
     .cta-notes {
       margin-top: 1rem;
-      font-size: 0.75rem;
+      font-size: var(--fs-note);
       color: var(--text-light);
       line-height: 1.8;
     }
@@ -898,7 +907,7 @@
       gap: 1rem;
     }
     .cta-line-note {
-      font-size: 0.875rem;
+      font-size: var(--fs-sub);
       color: var(--text-light);
       display: flex;
       align-items: center;
@@ -920,14 +929,14 @@
     }
     .line-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      font-size: var(--fs-h2);
       font-weight: 300;
       line-height: 1.7;
       margin-bottom: 1rem;
       color: var(--white);
     }
     .line-body {
-      font-size: 0.92rem;
+      font-size: var(--fs-body);
       color: rgba(255,255,255,0.7);
       line-height: 2;
       margin-bottom: 2rem;
@@ -941,7 +950,7 @@
       display: inline-flex;
     }
     .line-perk {
-      font-size: 0.9rem;
+      font-size: var(--fs-body);
       color: rgba(255,255,255,0.8);
       display: flex;
       align-items: center;
@@ -980,7 +989,7 @@
       align-items: center;
       cursor: pointer;
       font-family: 'Noto Sans JP', sans-serif;
-      font-size: 0.95rem;
+      font-size: var(--fs-body);
       color: var(--text);
       font-weight: 400;
       line-height: 1.6;
@@ -1011,11 +1020,11 @@
     }
     .faq-answer-inner {
       padding: 0 0 1.6rem;
-      font-size: 0.92rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2;
     }
-    .faq-item.open .faq-answer { max-height: 300px; }
+    .faq-item.open .faq-answer { max-height: 900px; }
 
     /* ===================== PRIVACY POLICY ===================== */
     #privacy {
@@ -1036,13 +1045,13 @@
     }
     .privacy-section h3 {
       font-family: 'Noto Serif JP', serif;
-      font-size: 0.95rem;
+      font-size: var(--fs-h3);
       font-weight: 400;
       color: var(--green-deep);
       margin-bottom: 0.8rem;
     }
     .privacy-section p, .privacy-section li {
-      font-size: 0.9rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2;
     }
@@ -1079,11 +1088,11 @@
       margin-bottom: 1rem;
     }
     .footer-brand-desc {
-      font-size: 0.875rem;
+      font-size: var(--fs-sub);
       line-height: 2;
     }
     .footer-col-title {
-      font-size: 0.82rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: rgba(255,255,255,0.66);
@@ -1096,7 +1105,7 @@
       gap: 0.6rem;
     }
     .footer-links a {
-      font-size: 0.9rem;
+      font-size: var(--fs-sub);
       color: rgba(255,255,255,0.6);
       transition: color 0.2s;
     }
@@ -1109,7 +1118,7 @@
       flex-wrap: wrap;
     }
     .footer-copy {
-      font-size: 0.8rem;
+      font-size: var(--fs-note);
       font-family: 'Cormorant Garamond', serif;
       letter-spacing: 0.1em;
     }
@@ -1132,8 +1141,6 @@
     }
 
     @media (max-width: 640px) {
-      .header-nav { display: none; }
-      .hamburger { display: flex; }
       .testimonial-card { padding: 1.8rem 1.5rem; }
       .hero-content { padding: 3rem 1.5rem 2.5rem; }
       .hero-actions { align-items: stretch; }
@@ -1173,7 +1180,7 @@
     }
     .value-headline {
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+      font-size: var(--fs-h2);
       font-weight: 300;
       line-height: 1.7;
       color: var(--white);
@@ -1181,7 +1188,7 @@
     }
     .value-headline span { color: var(--gold-light); }
     .value-subline {
-      font-size: 0.95rem;
+      font-size: var(--fs-body);
       color: rgba(255,255,255,0.65);
       line-height: 2;
     }
@@ -1204,7 +1211,7 @@
     }
     .value-product-brand {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.82rem;
+      font-size: var(--fs-note);
       letter-spacing: 0.25em;
       text-transform: uppercase;
       color: rgba(255,255,255,0.66);
@@ -1229,7 +1236,7 @@
     }
     .value-product.highlight .value-product-price { color: var(--gold-light); }
     .value-product-per {
-      font-size: 0.82rem;
+      font-size: var(--fs-note);
       color: rgba(255,255,255,0.5);
       letter-spacing: 0.1em;
     }
@@ -1259,13 +1266,13 @@
     }
     .value-reason-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: 0.9rem;
+      font-size: var(--fs-h3);
       font-weight: 400;
       color: var(--white);
       margin-bottom: 0.6rem;
     }
     .value-reason-body {
-      font-size: 0.875rem;
+      font-size: var(--fs-body);
       color: rgba(255,255,255,0.6);
       line-height: 1.9;
       text-wrap: pretty;
@@ -1288,7 +1295,7 @@
       padding: 8rem 0;
     }
     #multi-use .section-title { text-align: left; margin-bottom: 0.6rem; }
-    #multi-use .section-subtitle { text-align: left; color: var(--text-mid); font-size: 0.88rem; line-height: 1.9; margin-bottom: 4rem; }
+    #multi-use .section-subtitle { text-align: left; color: var(--text-mid); font-size: var(--fs-body); line-height: 1.9; margin-bottom: 4rem; }
     .multi-use-image {
       display: block;
       width: 100%;
@@ -1325,7 +1332,7 @@
     .multi-row-left {}
     .multi-row-tag {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.78rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--gold-ink);
@@ -1334,13 +1341,13 @@
     }
     .multi-row-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: 1.05rem;
+      font-size: var(--fs-h3);
       font-weight: 500;
       color: var(--green-deep);
       line-height: 1.7;
     }
     .multi-row-body {
-      font-size: 0.92rem;
+      font-size: var(--fs-body);
       color: #3a3a36;
       line-height: 2;
       padding-top: 0.15rem;
@@ -1396,7 +1403,7 @@
       background: var(--gold);
       color: var(--green-deep);
       font-family: 'Noto Serif JP', serif;
-      font-size: 0.75rem;
+      font-size: var(--fs-note);
       font-weight: 500;
       letter-spacing: 0.12em;
       padding: 0.3rem 1.4rem;
@@ -1404,7 +1411,7 @@
     }
     /* 定期便ラベル */
     .cta-plan-subscription .cta-plan-label {
-      font-size: 0.75rem;
+      font-size: var(--fs-note);
       letter-spacing: 0.18em;
       color: var(--gold-ink);
       margin-bottom: 0.8rem;
@@ -1412,7 +1419,7 @@
     }
     /* 通常購入ラベル */
     .cta-plan-single .cta-plan-label {
-      font-size: 0.75rem;
+      font-size: var(--fs-note);
       letter-spacing: 0.18em;
       color: var(--green-deep);
       font-weight: 500;
@@ -1435,7 +1442,7 @@
       margin-bottom: 1.5rem;
     }
     .cta-plan-saving {
-      font-size: 0.78rem;
+      font-size: var(--fs-note);
       color: var(--gold-ink);
       letter-spacing: 0.08em;
       margin-bottom: 1.8rem;
@@ -1480,7 +1487,7 @@
       margin-top: 1.8rem;
     }
     .cta-scent-pick {
-      font-size: 0.78rem;
+      font-size: var(--fs-note);
       color: var(--text-light);
       letter-spacing: 0.08em;
       margin-bottom: 0.6rem;
@@ -1488,7 +1495,7 @@
     .cta-scent-btns { display: flex; flex-direction: column; gap: 0.6rem; }
     .cta-scent-btns a { letter-spacing: 0.06em; padding-left: 0.8rem; padding-right: 0.8rem; text-align: center; }
     .cta-plan-cancel-note {
-      font-size: 0.75rem;
+      font-size: var(--fs-note);
       color: var(--text-light);
       margin-top: 0.7rem;
       letter-spacing: 0.05em;
@@ -1503,7 +1510,7 @@
     /* ===== HERO 2段目 ===== */
     .hero-title-2 {
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+      font-size: var(--fs-h3);
       font-weight: 300;
       color: var(--text-mid);
       line-height: 1.9;
@@ -1523,18 +1530,18 @@
     }
     .hero-betatsuki-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(1rem, 1.8vw, 1.3rem);
+      font-size: var(--fs-h3);
       font-weight: 400;
       color: var(--green-deep);
       margin-bottom: 0.6rem;
     }
     .hero-betatsuki-body {
-      font-size: 0.9rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2;
     }
     .hero-sub-copy {
-      font-size: 0.9rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2;
       margin-bottom: 1.2rem;
@@ -1558,12 +1565,12 @@
       margin-right: 0.2rem;
     }
     .hero-power-main {
-      font-size: 0.9rem;
+      font-size: var(--fs-body);
       color: var(--green-deep);
       font-weight: 500;
     }
     .hero-power-note {
-      font-size: 0.76rem;
+      font-size: var(--fs-sub);
       color: var(--text-light);
       letter-spacing: 0.02em;
     }
@@ -1603,7 +1610,7 @@
     }
     .why-block-label {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.8rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--gold-ink);
@@ -1612,21 +1619,21 @@
     }
     .why-block-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: 1rem;
+      font-size: var(--fs-h3);
       font-weight: 400;
       color: var(--green-deep);
       margin-bottom: 1rem;
       line-height: 1.6;
     }
     .why-block-body {
-      font-size: 0.92rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2.1;
     }
     .why-closing {
       margin-top: 4rem;
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(1rem, 2vw, 1.4rem);
+      font-size: var(--fs-lead);
       font-weight: 300;
       color: var(--green-deep);
       line-height: 1.9;
@@ -1648,7 +1655,7 @@
     }
     .why-oil-body {
       text-align: left;
-      font-size: 0.92rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2.1;
       margin-top: 2.5rem;
@@ -1665,7 +1672,7 @@
     .skin-diagram svg { display: block; width: 100%; height: auto; }
     .skin-diagram-caption {
       margin-top: 1.5rem;
-      font-size: 0.8rem;
+      font-size: var(--fs-sub);
       color: var(--text-light);
       line-height: 1.9;
       text-align: left;
@@ -1684,20 +1691,20 @@
     }
     .problem-betatsuki-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+      font-size: var(--fs-h2);
       font-weight: 400;
       color: var(--green-deep);
       margin-bottom: 1rem;
     }
     .problem-betatsuki-body {
-      font-size: 0.95rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2.2;
     }
 
     /* ===== HOW TO USE REVISED ===== */
     .how-detail-intro {
-      font-size: 0.9rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2;
       margin-bottom: 3rem;
@@ -1743,7 +1750,7 @@
       flex-direction: column;
       gap: 0.5rem;
       color: var(--text-light);
-      font-size: 0.8rem;
+      font-size: var(--fs-note);
       letter-spacing: 0.12em;
       font-family: 'Cormorant Garamond', serif;
     }
@@ -1760,7 +1767,7 @@
     .how-card-title-wrap { flex: 1; }
     .how-card-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: 0.92rem;
+      font-size: var(--fs-h3);
       font-weight: 400;
       color: var(--green-deep);
       line-height: 1.4;
@@ -1771,7 +1778,7 @@
       background: var(--green-deep);
       color: var(--white);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.8rem;
+      font-size: var(--fs-note);
       letter-spacing: 0.1em;
       padding: 0.15rem 0.65rem;
       border-radius: 2px;
@@ -1781,7 +1788,7 @@
       flex: 1;
     }
     .how-scene-label {
-      font-size: 0.78rem;
+      font-size: var(--fs-sub);
       color: var(--gold-ink);
       letter-spacing: 0.15em;
       font-family: 'Cormorant Garamond', serif;
@@ -1794,7 +1801,7 @@
     .how-step-item {
       display: flex;
       gap: 0.6rem;
-      font-size: 0.875rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 1.85;
       margin-bottom: 0.25rem;
@@ -1825,7 +1832,7 @@
       align-items: flex-start;
       gap: 0.6rem;
       padding: 0.25rem 0;
-      font-size: 0.82rem;
+      font-size: var(--fs-sub);
       color: var(--text-mid);
       line-height: 1.7;
     }
@@ -1837,7 +1844,7 @@
       background: var(--gold);
       color: #fff;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.78rem;
+      font-size: var(--fs-note);
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -1847,18 +1854,18 @@
     }
         .how-step-box-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: 0.875rem;
+      font-size: var(--fs-sub);
       font-weight: 400;
       color: var(--green-deep);
       margin-bottom: 0.4rem;
     }
     .how-step-box p {
-      font-size: 0.875rem;
+      font-size: var(--fs-sub);
       color: var(--text-mid);
       line-height: 1.9;
     }
     .how-note-text {
-      font-size: 0.82rem;
+      font-size: var(--fs-sub);
       color: var(--text-light);
       line-height: 1.85;
       margin-top: 0.7rem;
@@ -1885,10 +1892,10 @@
       max-width: 420px;
       color: var(--green-deep);
     }
-    .hero-price-line-name { width: 100%; font-size: 0.8rem; letter-spacing: 0.1em; color: var(--text-mid); }
+    .hero-price-line-name { width: 100%; font-size: var(--fs-note); letter-spacing: 0.1em; color: var(--text-mid); }
     .hero-price-line-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; line-height: 1; letter-spacing: 0.02em; }
-    .hero-price-line-tax { font-size: 0.75rem; color: var(--text-mid); }
-    .hero-price-line-sub { font-size: 0.85rem; color: var(--gold-ink); letter-spacing: 0.06em; margin-left: 0.4rem; }
+    .hero-price-line-tax { font-size: var(--fs-note); color: var(--text-mid); }
+    .hero-price-line-sub { font-size: var(--fs-note); color: var(--gold-ink); letter-spacing: 0.06em; margin-left: 0.4rem; }
     .hero-caption { display: none; }
 
     /* ===================== SWIPE HINT ===================== */
@@ -1915,13 +1922,13 @@
       .sticky-cta.is-shown { transform: translateY(0); }
       .sticky-cta-info { display: flex; flex-direction: column; line-height: 1.3; }
       .sticky-cta-price { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; letter-spacing: 0.08em; color: var(--green-deep); }
-      .sticky-cta-price small { font-family: 'Noto Sans JP', sans-serif; font-size: 0.75rem; margin-left: 0.1rem; }
-      .sticky-cta-note { font-size: 0.75rem; color: var(--text-mid); letter-spacing: 0.04em; }
+      .sticky-cta-price small { font-family: 'Noto Sans JP', sans-serif; font-size: var(--fs-note); margin-left: 0.1rem; }
+      .sticky-cta-note { font-size: var(--fs-note); color: var(--text-mid); letter-spacing: 0.04em; }
       .sticky-cta-btn {
         flex-shrink: 0;
         background: var(--green-deep);
         color: var(--white);
-        font-size: 0.9rem;
+        font-size: var(--fs-sub);
         letter-spacing: 0.1em;
         padding: 0.95rem 1.4rem;
         text-decoration: none;
@@ -1951,7 +1958,7 @@
       }
       .hero-caption-name {
         font-family: 'Cormorant Garamond', serif;
-        font-size: 0.85rem;
+        font-size: var(--fs-sub);
         letter-spacing: 0.22em;
         text-transform: uppercase;
         color: rgba(255, 255, 255, 0.86);
@@ -1966,32 +1973,15 @@
         letter-spacing: 0.04em;
         text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
       }
-      .hero-caption-price small { font-family: 'Noto Sans JP', sans-serif; font-size: 0.75rem; margin-left: 0.35rem; opacity: 0.85; }
+      .hero-caption-price small { font-family: 'Noto Sans JP', sans-serif; font-size: var(--fs-note); margin-left: 0.35rem; opacity: 0.85; }
       .hero-caption-sep { display: inline-block; width: 1px; height: 0.8em; background: rgba(255, 255, 255, 0.55); margin: 0 0.7rem; align-self: center; }
     }
     @media (max-width: 640px) {
       :root { --header-h: 60px; }
       header { padding: 0 1.25rem; }
       .header-logo { font-size: 1.35rem; }
-      .header-nav { top: var(--header-h); }
-      #site-header.menu-open .header-nav {
-        display: flex;
-        position: fixed;
-        left: 0; right: 0;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 0.5rem 1.25rem 1.5rem;
-        background: rgba(250, 250, 247, 0.98);
-        border-bottom: 1px solid var(--border);
-        box-shadow: 0 12px 24px rgba(43, 61, 44, 0.08);
-      }
-      #site-header.menu-open .header-nav a { padding: 0.95rem 0.25rem; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
-      #site-header.menu-open .header-nav .header-cta { margin-top: 1rem; text-align: center; border-bottom: 0; }
-      #site-header.menu-open .hamburger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-      #site-header.menu-open .hamburger span:nth-child(2) { opacity: 0; }
-      #site-header.menu-open .hamburger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-      #new-announcement p { font-size: 0.8rem; letter-spacing: 0.08em; line-height: 1.7; }
+      #new-announcement { padding-left: 1rem; padding-right: 1rem; }
+      #new-announcement p { font-size: var(--fs-sub); letter-spacing: 0; line-height: 1.7; }
       .hero-content { padding: 2.2rem 1.5rem 2.5rem; }
       .hero-badge { margin-bottom: 1.2rem; }
       .hero-actions .btn-primary, .hero-actions .btn-outline { max-width: none; }
@@ -2004,7 +1994,7 @@
         align-items: center;
         justify-content: center;
         gap: 0.4rem;
-        font-size: 0.78rem;
+        font-size: var(--fs-note);
         color: var(--text-mid);
         letter-spacing: 0.04em;
         margin: -1.5rem 0 1rem;
@@ -2018,9 +2008,9 @@
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         overscroll-behavior-x: contain;
-        margin: 0 -2rem;
-        padding: 0.25rem 2rem 1rem;
-        scroll-padding: 0 2rem;
+        margin: 0 -1.25rem;
+        padding: 0.25rem 1.25rem 1rem;
+        scroll-padding: 0 1.25rem;
         scrollbar-width: none;
       }
       .testimonials-grid::-webkit-scrollbar,
@@ -2051,7 +2041,7 @@
       align-items: center;
       gap: 0.7rem;
       font-family: 'Noto Serif JP', serif;
-      font-size: 1.05rem;
+      font-size: var(--fs-h3);
       color: var(--green-deep);
       margin-bottom: 1rem;
     }
@@ -2103,7 +2093,7 @@
     .shop-scent-name {
       display: flex; align-items: center; gap: 0.5rem;
       font-family: 'Noto Serif JP', serif;
-      font-size: 0.98rem;
+      font-size: var(--fs-body);
       color: var(--green-deep);
       padding: 0.9rem 1rem 0.2rem;
     }
@@ -2113,34 +2103,34 @@
       top: 0.7rem; left: 0.7rem;
       z-index: 1;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.75rem;
+      font-size: var(--fs-note);
       letter-spacing: 0.12em;
       color: var(--white);
       background: var(--gold-ink);
       padding: 0.05rem 0.45rem;
     }
-    .shop-scent-desc { font-size: 0.8rem; color: var(--text-mid); line-height: 1.6; padding: 0 1rem; }
+    .shop-scent-desc { font-size: var(--fs-sub); color: var(--text-mid); line-height: 1.6; padding: 0 1rem; }
     .shop-plan { padding: 1.4rem 1.1rem 1.1rem; }
     .shop-plan-badge {
       position: absolute;
       top: -0.7rem; left: 1rem;
-      font-size: 0.75rem;
+      font-size: var(--fs-note);
       letter-spacing: 0.08em;
       background: var(--gold);
       color: var(--green-deep);
       padding: 0.15rem 0.7rem;
     }
     .shop-plan-head { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 0.7rem; }
-    .shop-plan-name { font-family: 'Noto Serif JP', serif; font-size: 0.98rem; color: var(--green-deep); }
+    .shop-plan-name { font-family: 'Noto Serif JP', serif; font-size: var(--fs-body); color: var(--green-deep); }
     .shop-plan-price { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; line-height: 1.1; color: var(--green-deep); }
-    .shop-plan-price small { font-family: 'Noto Sans JP', sans-serif; font-size: 0.75rem; color: var(--text-mid); margin-left: 0.3rem; }
-    .shop-plan-points { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; color: var(--text-mid); line-height: 1.5; }
+    .shop-plan-price small { font-family: 'Noto Sans JP', sans-serif; font-size: var(--fs-note); color: var(--text-mid); margin-left: 0.3rem; }
+    .shop-plan-points { display: flex; flex-direction: column; gap: 0.25rem; font-size: var(--fs-sub); color: var(--text-mid); line-height: 1.5; }
     .shop-plan-points span::before { content: ''; display: inline-block; width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--gold); margin-right: 0.45rem; vertical-align: 0.15em; }
     .shop-stock:empty { display: none; }
     .shop-stock {
       align-self: flex-start;
       margin: 0.6rem 1rem 0;
-      font-size: 0.75rem;
+      font-size: var(--fs-note);
       font-weight: 500;
       letter-spacing: 0.04em;
       padding: 0.1rem 0.55rem;
@@ -2157,7 +2147,7 @@
     }
     .shop-summary-line {
       display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 0.3rem 0.9rem;
-      font-size: 0.9rem; color: var(--text-mid); margin-bottom: 1rem;
+      font-size: var(--fs-body); color: var(--text-mid); margin-bottom: 1rem;
     }
     .shop-summary-price { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: var(--green-deep); }
     .shop-buy {
@@ -2165,7 +2155,7 @@
       background: var(--green-deep);
       color: var(--white);
       font-family: 'Noto Serif JP', serif;
-      font-size: 1rem;
+      font-size: var(--fs-body);
       letter-spacing: 0.12em;
       padding: 1.15rem 1.5rem;
       text-decoration: none;
@@ -2173,19 +2163,93 @@
     }
     .shop-buy:hover { background: var(--green-mid); }
     .shop-buy.is-disabled { background: #B9BDB7; pointer-events: none; }
-    .shop-note { font-size: 0.75rem; color: var(--text-mid); margin-top: 0.8rem; line-height: 1.7; }
+    .shop-note { font-size: var(--fs-note); color: var(--text-mid); margin-top: 0.8rem; line-height: 1.7; }
     @media (max-width: 640px) {
       .shop { padding: 1.75rem 1rem 1.5rem; margin-left: -0.5rem; margin-right: -0.5rem; }
       .shop-scents, .shop-plans { gap: 0.6rem; }
-      .shop-scent-name { font-size: 0.9rem; padding: 0.75rem 0.75rem 0.15rem; }
-      .shop-scent-desc { padding: 0 0.75rem; font-size: 0.75rem; }
+      .shop-scent-name { font-size: var(--fs-body); padding: 0.75rem 0.75rem 0.15rem; }
+      .shop-scent-desc { padding: 0 0.75rem; font-size: var(--fs-sub); }
       .shop-stock { margin: 0.5rem 0.75rem 0; }
       .shop-plan { padding: 1.3rem 0.8rem 0.9rem; }
       .shop-plan-price { font-size: 1.6rem; }
-      .shop-plan-points { font-size: 0.75rem; }
+      .shop-plan-points { font-size: var(--fs-sub); }
     }
     @media (prefers-reduced-motion: reduce) {
       .shop-scent-img img { transition: none; }
+    }
+  
+    /* ===================== TYPE: LINE BREAKS & FIT ===================== */
+    /* Headings break only at punctuation or at the <wbr> phrase marks in the HTML. */
+    :is(h1, h2, h3, .problem-intro, .problem-closing, .why-closing, .value-subline, .hero-title-2,
+        .hero-betatsuki-title, .testimonial-highlight, .how-card-title, .how-scene-label,
+        .new-product-highlight, .line-perk, .faq-question-text, .shop-scent-name, #new-announcement p, .swipe-hint, .btn-line, .product-tag, .cta-line-note, .hero-power-main, .hero-power-note) {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    /* Browsers that know Japanese phrases use them in running text too. */
+    :is(p, li, .faq-answer-inner, .how-step-item, .shop-scent-desc, .shop-plan-points) { text-wrap: pretty; }
+    @supports (word-break: auto-phrase) {
+      :is(.hero-sub-copy, .section-subtitle, .how-detail-intro, .cta-body, .line-body, .shop-scent-desc, .shop-note) { word-break: auto-phrase; }
+    }
+    .header-nav { gap: 1.5rem; }
+    .header-nav a { white-space: nowrap; letter-spacing: 0.04em; }
+    .section-label, .why-block-label, .multi-row-tag { letter-spacing: 0.18em; }
+    .how-scene-label { letter-spacing: 0.06em; }
+    .value-reasons, .ingredients-grid { grid-template-columns: repeat(2, 1fr); }
+    .ingredients-grid { max-width: 820px; margin-left: auto; margin-right: auto; }
+    .hero-badge { letter-spacing: 0.14em; white-space: nowrap; }
+    .line-inner { max-width: 720px; }
+    .hero-actions { margin-bottom: 1.75rem; }
+    .hero-power-list li { position: relative; padding-left: 1.1rem; gap: 0 0.4rem; }
+    .hero-power-list li::before { position: absolute; left: 0; top: 0; margin: 0; }
+    .shop-plan-name { font-size: var(--fs-h3); }
+    .btn-line { letter-spacing: 0.02em; }
+    .skin-diagram text { font-size: 18px; }
+    @media (min-width: 901px) {
+      :root { --fs-display: clamp(2.375rem, 4.3vw, 3.5rem); }
+    }
+    @media (max-width: 1000px) {
+      .header-nav { display: none; top: var(--header-h); }
+      .hamburger { display: flex; }
+      #site-header.menu-open .header-nav {
+        display: flex;
+        position: fixed;
+        left: 0; right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.5rem 1.25rem 1.5rem;
+        background: rgba(250, 250, 247, 0.98);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 12px 24px rgba(43, 61, 44, 0.08);
+      }
+      #site-header.menu-open .header-nav a { padding: 0.95rem 0.25rem; border-bottom: 1px solid var(--border); font-size: var(--fs-sub); }
+      #site-header.menu-open .header-nav .header-cta { margin-top: 1rem; text-align: center; border-bottom: 0; }
+      #site-header.menu-open .hamburger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+      #site-header.menu-open .hamburger span:nth-child(2) { opacity: 0; }
+      #site-header.menu-open .hamburger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    }
+    @media (max-width: 900px) {
+      .value-reasons { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      :root { --fs-h2: clamp(1.5rem, 7.5vw, 1.75rem); }
+      :is(.container, .container--narrow, .problem-inner, .why-inner, .value-inner, .why-oil-inner, .cta-inner, .line-inner) { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .ingredients-grid { grid-template-columns: 1fr; }
+      .skin-diagram { padding: 1.75rem 1.25rem; }
+      .skin-diagram text { font-size: 28px; }
+      .why-block { padding: 2rem 1.5rem; }
+      .btn-line { padding-left: 1rem; padding-right: 1rem; }
+      .shop { padding-left: 0.75rem; padding-right: 0.75rem; margin-left: -0.5rem; margin-right: -0.5rem; }
+      .shop-scents { gap: 0.5rem; }
+      .shop-scent-name { font-size: var(--fs-sub); padding-left: 0.5rem; padding-right: 0; }
+      .shop-scent-desc { padding: 0 0.5rem; }
+      .shop-scent .shop-stock { margin-left: 0.5rem; }
+      .shop-plans { grid-template-columns: 1fr; gap: 1.1rem; }
+    }
+    @media (max-width: 340px) {
+      .hero-badge { white-space: normal; }
     }
   </style>
 </head>
@@ -2210,7 +2274,7 @@
 
   <!-- ===== NEW ANNOUNCEMENT BAR ===== -->
   <div id="new-announcement">
-    <p><strong>NEW</strong> &nbsp;グレープフルーツの香りが登場。新パッケージでリニューアル。&nbsp;&nbsp;<a href="#new-product" style="color:var(--gold-light); text-decoration:underline; text-underline-offset:3px; font-size:0.78rem;">詳しく見る</a></p>
+    <p><strong>NEW</strong> &nbsp;グレープフルーツの<wbr>香りが登場。<wbr>新パッケージで<wbr>リニューアル。&nbsp;&nbsp;<a href="#new-product" style="color:var(--gold-light); text-decoration:underline; text-underline-offset:3px; white-space:nowrap;">詳しく見る</a></p>
   </div>
 
   <!-- ===== HERO ===== -->
@@ -2224,7 +2288,7 @@
       </h1>
       <p class="hero-sub-copy">うるおいを抱え込めるかどうかは、水分の量よりも、肌自身の力しだい。</p>
       <p class="hero-title-2">
-        だからこそ、<em>肌本来の力</em>を育てるために<em>新鮮な</em>オイルを選んでほしい。
+        だからこそ、<em>肌本来の力</em>を<wbr>育てるために<wbr><em>新鮮な</em>オイルを<wbr>選んでほしい。
       </p>
       <div class="hero-actions" id="hero-actions">
         <a href="#cta" class="btn-primary">今すぐ購入する</a>
@@ -2232,11 +2296,11 @@
         <span class="hero-note">送料無料 / 数量限定販売</span>
       </div>
       <div class="hero-betatsuki hero-power-block">
-        <p class="hero-betatsuki-title">「肌力」が整うと、こんなサポートが期待できます</p>
+        <p class="hero-betatsuki-title">「肌力」が<wbr>整うと、<wbr>こんなサポートが<wbr>期待できます</p>
         <ul class="hero-power-list">
-          <li><span class="hero-power-main">うるおいへのなじみの早さをサポート</span><span class="hero-power-note">（使い始めてすぐに、なじみを感じやすく）</span></li>
-          <li><span class="hero-power-main">乾いてこわばった肌に、しなやかさを</span><span class="hero-power-note">（肌の柔軟性を引き出すサポート）</span></li>
-          <li><span class="hero-power-main">うるおいを逃しにくい肌へ</span><span class="hero-power-note">（せっかくのうるおいをキープしやすく）</span></li>
+          <li><span class="hero-power-main">うるおいへの<wbr>なじみの早さを<wbr>サポート</span><span class="hero-power-note">（使い始めてすぐに、<wbr>なじみを感じやすく）</span></li>
+          <li><span class="hero-power-main">乾いて<wbr>こわばった肌に、<wbr>しなやかさを</span><span class="hero-power-note">（肌の柔軟性を引き出すサポート）</span></li>
+          <li><span class="hero-power-main">うるおいを逃しにくい肌へ</span><span class="hero-power-note">（せっかくのうるおいを<wbr>キープしやすく）</span></li>
         </ul>
       </div>
     </div>
@@ -2277,7 +2341,7 @@
           <p class="problem-text">大量生産のオイルは、製造から店頭に並ぶまでに時間がかかる。あなたの手元に届く頃には、すでに鮮度が落ちている。</p>
         </div>
       </div>
-      <p class="problem-closing fade-in">新鮮なオイルを、たっぷり使う。<br />たったそれだけで、肌の調子が整ってきます。</p>
+      <p class="problem-closing fade-in">新鮮な<wbr>オイルを、<wbr>たっぷり<wbr>使う。<br />たったそれだけで、<wbr>肌の調子が整ってきます。</p>
     </div>
   </section>
 
@@ -2290,16 +2354,16 @@
       <div class="why-blocks">
         <div class="why-block fade-in">
           <span class="why-block-label">Reason 01 / Formulation</span>
-          <h3 class="why-block-title">なぜべたつかないのか</h3>
+          <h3 class="why-block-title">なぜ<wbr>べたつかない<wbr>のか</h3>
           <p class="why-block-body">軽いオイルを主役に。配合のバランスで、べたつかない使用感を設計しました。肌にすっとなじみ、時間が経っても重たくならない、そんなテクスチャーを追求しています。</p>
         </div>
         <div class="why-block fade-in fade-in-delay-1">
           <span class="why-block-label">Reason 02 / Freshness</span>
-          <h3 class="why-block-title">そしてもう一つ、こだわったこと</h3>
+          <h3 class="why-block-title">そしてもう一つ、<wbr>こだわったこと</h3>
           <p class="why-block-body">鮮度のいいうちに、小ロットで。防腐剤・界面活性剤不使用で、植物の恵みだけをそのまま届けます。作りたてだから、本来の軽さが保たれています。</p>
         </div>
       </div>
-      <p class="why-closing fade-in">べたつかない理由は一つじゃない。<br />配合と鮮度、両方にこだわった。</p>
+      <p class="why-closing fade-in">べたつかない<wbr>理由は<wbr>一つじゃない。<br />配合と<wbr>鮮度、<wbr>両方にこだわった。</p>
     </div>
   </section>
 
@@ -2308,62 +2372,62 @@
     <div class="container">
       <div class="testimonials-header fade-in">
         <span class="section-label">Voice</span>
-        <h2 class="section-title">お使いいただいた方の<em style="font-style:normal;">声</em></h2>
+        <h2 class="section-title">お使いいただいた<wbr>方の<em style="font-style:normal;">声</em></h2>
       </div>
       <p class="swipe-hint" aria-hidden="true">横にスワイプして、ほかの声も見る（全9件）<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
       <div class="testimonials-grid">
         <div class="testimonial-card fade-in">
           <div class="testimonial-quote">"</div>
           <p class="testimonial-body">毎日仕事から帰り手洗い後、顔全体に。お風呂後すぐ、朝からプルプルお肌です。元々肌が弱い私にも大丈夫でした。香りも最高に癒されています。</p>
-          <p class="testimonial-highlight">肌が弱い私でも安心して使えました</p>
+          <p class="testimonial-highlight">肌が<wbr>弱い<wbr>私でも<wbr>安心して<wbr>使えました</p>
           <p class="testimonial-author">50代女性</p>
         </div>
         <div class="testimonial-card fade-in fade-in-delay-1">
           <div class="testimonial-quote">"</div>
           <p class="testimonial-body">オイルってベタつくイメージがあったけど、これは全然違う。髪にも使えるので洗面台がすっきりしました。香りも自然で毎日使うのが楽しみです。</p>
-          <p class="testimonial-highlight">顔にも髪にも使えてとても便利</p>
+          <p class="testimonial-highlight">顔にも<wbr>髪にも<wbr>使えて<wbr>とても便利</p>
           <p class="testimonial-author">30代女性</p>
         </div>
         <div class="testimonial-card fade-in fade-in-delay-2">
           <div class="testimonial-quote">"</div>
           <p class="testimonial-body">親子でおなじものを使えるしあわせをありがとうございます。オイルなのにさっぱり使えて、男の子にも嬉しい。</p>
-          <p class="testimonial-highlight">親子で使える、家族みんなのオイル</p>
+          <p class="testimonial-highlight">親子で<wbr>使える、<wbr>家族みんなの<wbr>オイル</p>
           <p class="testimonial-author">30代女性</p>
         </div>
         <div class="testimonial-card fade-in">
           <div class="testimonial-quote">"</div>
           <p class="testimonial-body">コテやドライヤーの前にオイルをなじませるだけで、仕上がりのツヤが全然違います。熱によるダメージが気になっていたけど、サラサラでまとまりのある髪をキープできるようになりました。</p>
-          <p class="testimonial-highlight">コテ前の一滴で、まとまる髪へ</p>
+          <p class="testimonial-highlight">コテ前の<wbr>一滴で、<wbr>まとまる<wbr>髪へ</p>
           <p class="testimonial-author">30代女性</p>
         </div>
         <div class="testimonial-card fade-in fade-in-delay-1">
           <div class="testimonial-quote">"</div>
           <p class="testimonial-body">爪が乾燥して割れやすいのが悩みでしたが、ハンドケアのついでに爪にもなじませるようにしたら、しなやかになってうれしいです。べたつかないからケアの後すぐ家事もできちゃうのも、本当にありがたいです。</p>
-          <p class="testimonial-highlight">ハンドケアのついでに、爪まで整う</p>
+          <p class="testimonial-highlight">ハンドケアの<wbr>ついでに、<wbr>爪まで<wbr>整う</p>
           <p class="testimonial-author">30代女性</p>
         </div>
         <div class="testimonial-card fade-in fade-in-delay-2">
           <div class="testimonial-quote">"</div>
           <p class="testimonial-body">年齢とともに首のしわが気になり、スキンケアのあと、髪と首のマッサージに使っています。ベルガモットの香りはやわらかくて深みがあって、使うたびにふっと息が抜ける感じ。</p>
-          <p class="testimonial-highlight">髪と首のマッサージに、毎日のご褒美タイム</p>
+          <p class="testimonial-highlight">髪と<wbr>首の<wbr>マッサージに、<wbr>毎日の<wbr>ご褒美タイム</p>
           <p class="testimonial-author">60代女性</p>
         </div>
         <div class="testimonial-card fade-in">
           <div class="testimonial-quote">"</div>
           <p class="testimonial-body">3本目のリピートです。夜のスキンケアにプラスするようになったら、翌朝化粧のりが悪いという日がなくなりました。ヘアセットにも使わせてもらっています。雨の日でも朝セットした毛束感が１日キープできるのが嬉しいです。</p>
-          <p class="testimonial-highlight">3本目のリピート、肌にも髪にも手放せません</p>
+          <p class="testimonial-highlight">3本目の<wbr>リピート、<wbr>肌にも髪にも<wbr>手放せません</p>
           <p class="testimonial-author">30代女性</p>
         </div>
         <div class="testimonial-card fade-in fade-in-delay-1">
           <div class="testimonial-quote">"</div>
           <p class="testimonial-body">顔・髪・手と全身に使っています。オイルなのにべたつかず、すっと肌になじんでくれるから、塗った後すぐに次のことができるのがすごく助かります。化粧水の前にブースターとして顔にオイルマッサージするのが最近のお気に入りです。</p>
-          <p class="testimonial-highlight">化粧水前のブースターとしても優秀</p>
+          <p class="testimonial-highlight">化粧水前の<wbr>ブースターとしても<wbr>優秀</p>
           <p class="testimonial-author">40代女性</p>
         </div>
         <div class="testimonial-card fade-in fade-in-delay-2">
           <div class="testimonial-quote">"</div>
           <p class="testimonial-body">髪に少量なじませるだけでさらさら＆ツヤ感が出るのも嬉しいです。子どもの手足のマッサージにも使っていて、自然由来の成分だから安心して使えるのも◎。香りはフレッシュで本物のグレープフルーツみたいな香り。朝使うと気分がパッと明るくなります！</p>
-          <p class="testimonial-highlight">家族みんなで使える、全身マルチオイル</p>
+          <p class="testimonial-highlight">家族みんなで<wbr>使える、<wbr>全身<wbr>マルチオイル</p>
           <p class="testimonial-author">40代女性</p>
         </div>
       </div>
@@ -2404,7 +2468,7 @@
     <div class="container">
       <div class="features-header fade-in">
         <span class="section-label">Features</span>
-        <h2 class="section-title">PROTEAが選ばれる<br />3つの理由</h2>
+        <h2 class="section-title">PROTEAが<wbr>選ばれる<br />3つの<wbr>理由</h2>
       </div>
       <div class="features-grid">
         <div class="feature-card fade-in">
@@ -2434,7 +2498,7 @@
             <path d="M26 8 C18 18 12 24 12 32 C12 40 18 46 26 46 C34 46 40 40 40 32 C40 24 34 18 26 8Z"/>
             <path d="M20 32 C22 36 24 38 26 38"/>
           </svg>
-          <h3 class="feature-title">15種の植物、<br />ひとつも妥協しなかった。</h3>
+          <h3 class="feature-title">15種の植物、<br />ひとつも<wbr>妥協<wbr>しなかった。</h3>
           <p class="feature-body">植物オイルに含まれる脂肪酸が、乾燥しやすい肌をやさしく守り、肌の土台を整えるサポートをします。季節の変わり目にも心強い一本。</p>
         </div>
       </div>
@@ -2466,9 +2530,9 @@
             </div>
           </div>
           <div class="how-card-body">
-            <span class="how-scene-label">べたつかずなじませたい時</span>
+            <span class="how-scene-label">べたつかず<wbr>なじませたい時</span>
             <div class="how-step-item"><span class="how-step-dot"></span><span>洗顔後、手のひらに広げて軽くなじませます。</span></div>
-            <span class="how-scene-label">乾燥が気になる時</span>
+            <span class="how-scene-label">乾燥が<wbr>気になる時</span>
             <div class="how-step-item"><span class="how-step-dot"></span><span>メイクの前、保湿として軽くなじませます。</span></div>
           </div>
         </div>
@@ -2595,7 +2659,7 @@
         <div class="fade-in">
           <span class="new-product-label">New Arrival 2026</span>
           <h2 class="new-product-title">
-            <span>グレープフルーツの香り</span>が<br />新しく登場。パッケージも新しく。
+            <span>グレープフルーツの<wbr>香り</span>が<br />新しく<wbr>登場。<wbr>パッケージも<wbr>新しく。
           </h2>
           <p class="new-product-body">
             これまでご好評いただいてきたPROTEAオイルに、新しい香りが加わりました。明るくすっきりとしたグレープフルーツの香りは、朝のケアにもぴったり。
@@ -2604,9 +2668,9 @@
             同時に、パッケージデザインも一新。毎日手に取るものだから、見た目にも心地よくあってほしいと考えました。
           </p>
           <div class="new-product-highlights">
-            <span class="new-product-highlight">NEW グレープフルーツの香り 登場</span>
-            <span class="new-product-highlight">NEW パッケージデザイン リニューアル</span>
-            <span class="new-product-highlight">変わらぬ処方・植物オイルの質感</span>
+            <span class="new-product-highlight">NEW グレープフルーツの<wbr>香り 登場</span>
+            <span class="new-product-highlight">NEW パッケージ<wbr>デザイン リニューアル</span>
+            <span class="new-product-highlight">変わらぬ<wbr>処方・<wbr>植物オイルの<wbr>質感</span>
             <span class="new-product-highlight">数量限定・お早めに</span>
           </div>
           <a href="https://proteaoil.stores.jp/items/69c3fe74a6f4f81d0337252c" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:var(--gold); border-color:var(--gold);">新商品を購入する</a>
@@ -2623,7 +2687,7 @@
         <div class="ingredients-header fade-in">
           <span class="section-label">Ingredients</span>
           <h2 class="section-title">パッケージより、<br />中身設計。</h2>
-          <p class="section-subtitle" style="font-family:'Noto Serif JP',serif; font-size:1rem; color:var(--green-deep); margin-bottom:0.8rem;">軽さと保護力、両立のために15種を選んだ。</p>
+          <p class="section-subtitle" style="font-family:'Noto Serif JP',serif; font-size:var(--fs-h3); color:var(--green-deep); margin-bottom:0.8rem;">軽さと<wbr>保護力、<wbr>両立のために<wbr>15種を<wbr>選んだ。</p>
           <p class="section-subtitle">ひとつひとつの植物に理由がある。PROTEAオイルは、厳選した植物由来の成分を使用しています。</p>
         </div>
         <div class="ingredients-grid">
@@ -2660,7 +2724,7 @@
         <img src="images/131A1313.jpg" alt="PROTEA ブランドストーリー" class="story-img fade-in" />
         <div class="story-content fade-in fade-in-delay-1">
           <span class="section-label">Brand Story</span>
-          <h2 class="section-title" style="text-wrap: balance;">眠れない夜が、ずっと続いてた。それでも、自分を諦めたくなかった。</h2>
+          <h2 class="section-title">眠れない夜が、<wbr>ずっと<wbr>続いてた。<wbr>それでも、<wbr>自分を<wbr>諦めたくなかった。</h2>
           <div class="story-body">
             <p>医療的ケア児を育てながら、本気で開発した。それがPROTEAの始まりです。</p>
             <p>睡眠も、時間も、思い通りにならない毎日の中で、それでも自分の肌を諦めたくなかった。「べたつくオイルじゃ、子どもに触れられない。だから作った。」——そんな切実な思いが、このオイルの処方を生みました。</p>
@@ -2678,27 +2742,27 @@
     <div class="container">
       <div class="why-oil-inner">
         <span class="section-label fade-in">Why Oil</span>
-        <h2 class="section-title fade-in">なぜ、今オイルを選ぶのか。</h2>
+        <h2 class="section-title fade-in">なぜ、<wbr>今オイルを<wbr>選ぶのか。</h2>
         <div class="why-oil-body fade-in">
           <p>紫外線、冷暖房による乾燥、季節の変わり目のゆらぎ。気づかないうちに、肌は一年を通してたくさんの刺激を受けています。</p>
           <p>乾燥、ごわつき、つや不足。肌のお悩みは一つひとつ違って見えても、たどっていくと「うるおい」という、肌にとっての土台部分に行き着くことが多いと言われています。</p>
         </div>
 
         <div class="skin-diagram fade-in">
-          <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="skinDiagramTitle">
+          <svg viewBox="0 0 430 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="skinDiagramTitle">
             <title id="skinDiagramTitle">皮膚の構造(表皮・真皮・皮下組織)とオイルがなじむ範囲の図解</title>
-            <rect x="60" y="60" width="340" height="35" fill="#F1E4CB" stroke="#2B3D2C" stroke-width="1"/>
-            <rect x="60" y="95" width="340" height="85" fill="#C9DCC9" stroke="#2B3D2C" stroke-width="1"/>
-            <rect x="60" y="180" width="340" height="70" fill="#8FA890" stroke="#2B3D2C" stroke-width="1"/>
-            <path d="M150 14 C150 14 166 34 166 44 C166 52.84 158.84 60 150 60 C141.16 60 134 52.84 134 44 C134 34 150 14 150 14 Z" fill="#C9A87A"/>
+            <rect x="20" y="60" width="190" height="35" fill="#F1E4CB" stroke="#2B3D2C" stroke-width="1"/>
+            <rect x="20" y="95" width="190" height="85" fill="#C9DCC9" stroke="#2B3D2C" stroke-width="1"/>
+            <rect x="20" y="180" width="190" height="70" fill="#8FA890" stroke="#2B3D2C" stroke-width="1"/>
+            <g transform="translate(-35 0)"><path d="M150 14 C150 14 166 34 166 44 C166 52.84 158.84 60 150 60 C141.16 60 134 52.84 134 44 C134 34 150 14 150 14 Z" fill="#C9A87A"/>
             <line x1="150" y1="60" x2="150" y2="91" stroke="#C9A87A" stroke-width="2" stroke-dasharray="4,3"/>
-            <path d="M144 86 L150 94 L156 86" fill="none" stroke="#C9A87A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="400" y1="77" x2="440" y2="77" stroke="#8A8A82" stroke-width="1"/>
-            <text x="446" y="82" font-family="'Noto Serif JP', serif" font-size="16" fill="#2B3D2C">表皮（角層）</text>
-            <line x1="400" y1="137" x2="440" y2="137" stroke="#8A8A82" stroke-width="1"/>
-            <text x="446" y="142" font-family="'Noto Serif JP', serif" font-size="16" fill="#2B3D2C">真皮</text>
-            <line x1="400" y1="215" x2="440" y2="215" stroke="#8A8A82" stroke-width="1"/>
-            <text x="446" y="220" font-family="'Noto Serif JP', serif" font-size="16" fill="#2B3D2C">皮下組織</text>
+            <path d="M144 86 L150 94 L156 86" fill="none" stroke="#C9A87A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <line x1="210" y1="77" x2="244" y2="77" stroke="#8A8A82" stroke-width="1"/>
+            <text x="252" y="82" font-family="'Noto Serif JP', serif" fill="#2B3D2C">表皮（角層）</text>
+            <line x1="210" y1="137" x2="244" y2="137" stroke="#8A8A82" stroke-width="1"/>
+            <text x="252" y="142" font-family="'Noto Serif JP', serif" fill="#2B3D2C">真皮</text>
+            <line x1="210" y1="215" x2="244" y2="215" stroke="#8A8A82" stroke-width="1"/>
+            <text x="252" y="220" font-family="'Noto Serif JP', serif" fill="#2B3D2C">皮下組織</text>
           </svg>
           <p class="skin-diagram-caption">オイルは主に、肌のいちばん外側にある「表皮（角層）」になじみやすいよう働きかけるアイテムです。うるおいや美容成分が、角層になじみやすいコンディションを整えるサポートをします。</p>
         </div>
@@ -2720,27 +2784,27 @@
         <h2 class="value-headline">
           贅沢を、日常に。
         </h2>
-        <p class="value-subline">余計なコストを削った分、全部、成分に。<br />その理由は、ここにあります。</p>
+        <p class="value-subline">余計な<wbr>コストを<wbr>削った分、<wbr>全部、<wbr>成分に。<br />その理由は、<wbr>ここに<wbr>あります。</p>
       </div>
       <div class="value-reasons fade-in">
         <div class="value-reason">
           <div class="value-reason-num">01</div>
-          <h3 class="value-reason-title">百貨店の棚代がない</h3>
+          <h3 class="value-reason-title">百貨店の<wbr>棚代がない</h3>
           <p class="value-reason-body">直販モデルだから、流通マージンや百貨店の棚代がかかりません。その分、成分に投資しています。</p>
         </div>
         <div class="value-reason">
           <div class="value-reason-num">02</div>
-          <h3 class="value-reason-title">小ロット・出来立て発送</h3>
+          <h3 class="value-reason-title">小ロット・<wbr>出来立て発送</h3>
           <p class="value-reason-body">大量生産ではなく、少量ずつ丁寧に作るから、フレッシュな状態でお届けできます。</p>
         </div>
         <div class="value-reason">
           <div class="value-reason-num">03</div>
-          <h3 class="value-reason-title">パッケージより中身に投資</h3>
+          <h3 class="value-reason-title">パッケージより<wbr>中身に<wbr>投資</h3>
           <p class="value-reason-body">豪華な箱や広告費より、処方の質にこだわる。これがPROTEAの価値哲学です。</p>
         </div>
         <div class="value-reason">
           <div class="value-reason-num">04</div>
-          <h3 class="value-reason-title">一本で済むから、続けやすい</h3>
+          <h3 class="value-reason-title">一本で<wbr>済むから、<wbr>続けやすい</h3>
           <p class="value-reason-body">顔・髪・からだを一本でまかなえるから、アイテムをいくつも揃える必要がありません。毎日たっぷり使っていただくための価格設計です。</p>
         </div>
       </div>
@@ -2774,7 +2838,7 @@
             <span class="multi-row-tag">Baby &amp; Kids</span>
             <h3 class="multi-row-title">赤ちゃん・子どもの<br />お肌にも</h3>
           </div>
-          <p class="multi-row-body">デリケートな肌にも配慮した植物由来の処方。お風呂上がりのスキンケアを、親子でいっしょに。<br /><small style="font-size:0.75rem; color:var(--text-light);">※乳幼児へのご使用は医師にご相談ください</small></p>
+          <p class="multi-row-body">デリケートな肌にも配慮した植物由来の処方。お風呂上がりのスキンケアを、親子でいっしょに。<br /><small style="font-size:var(--fs-note); color:var(--text-light);">※乳幼児へのご使用は医師にご相談ください</small></p>
         </div>
 
         <div class="multi-row fade-in">
@@ -2822,7 +2886,7 @@
           <div class="shop-scents" role="radiogroup" aria-label="香り">
             <button type="button" class="shop-option shop-scent is-selected" role="radio" aria-checked="true" data-scent="grapefruit">
               <span class="shop-scent-img"><span class="shop-new">NEW</span><img src="images/scent-grapefruit.jpg" alt="" width="720" height="720" loading="lazy" /></span>
-              <span class="shop-scent-name">グレープフルーツ</span>
+              <span class="shop-scent-name">グレープ<wbr>フルーツ</span>
               <span class="shop-scent-desc">明るくすっきり。朝のケアに。</span>
               <span class="shop-stock" data-stock="grapefruit"></span>
             </button>
@@ -2872,7 +2936,7 @@
         </div>
       </div>
       <div class="cta-actions fade-in">
-        <p class="cta-line-note">公式LINEに登録すると500円OFFクーポンが届きます</p>
+        <p class="cta-line-note"><span>公式LINEに登録すると<wbr>500円OFFクーポンが<wbr>届きます</span></p>
       </div>
     </div>
   </section>
@@ -2881,17 +2945,17 @@
   <section id="line-section">
     <div class="line-inner">
       <span class="section-label" style="color:rgba(255,255,255,0.66);">Official LINE</span>
-      <h2 class="line-title fade-in">公式LINEに登録して、<br />500円OFFクーポンをもらう</h2>
+      <h2 class="line-title fade-in">公式LINEに登録して、<br />500円OFF<wbr>クーポンをもらう</h2>
       <p class="line-body fade-in">再入荷のお知らせ、商品の使い方、日々のケアに役立つヒントなど、LINEでお届けしています。</p>
       <div class="line-perks fade-in">
-        <span class="line-perk">友達登録で500円OFFクーポンプレゼント</span>
-        <span class="line-perk">再入荷・新商品情報をいち早くお届け</span>
-        <span class="line-perk">商品の使い方・ケアのヒントを定期配信</span>
-        <span class="line-perk">限定キャンペーンの先行案内</span>
+        <span class="line-perk">友達登録で<wbr>500円OFF<wbr>クーポン<wbr>プレゼント</span>
+        <span class="line-perk">再入荷・<wbr>新商品情報を<wbr>いち早く<wbr>お届け</span>
+        <span class="line-perk">商品の<wbr>使い方・<wbr>ケアのヒントを<wbr>定期配信</span>
+        <span class="line-perk">限定<wbr>キャンペーンの<wbr>先行案内</span>
       </div>
       <a href="https://lin.ee/ypzhefm" class="btn-line fade-in" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.03 2 11c0 2.7 1.26 5.12 3.26 6.8L4 22l4.34-1.27C9.4 21.22 10.68 21.5 12 21.5c5.52 0 10-4.03 10-9s-4.48-9-10-9z"/></svg>
-        LINE公式アカウントを友達追加する
+        LINE公式アカウントを<wbr>友達追加する
       </a>
     </div>
   </section>
@@ -2906,7 +2970,7 @@
       <div class="faq-list">
         <div class="faq-item">
           <button class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-question-text">敏感肌でも使えますか？</span>
+            <span class="faq-question-text">敏感肌でも<wbr>使えますか？</span>
             <span class="faq-toggle"></span>
           </button>
           <div class="faq-answer">
@@ -2915,7 +2979,7 @@
         </div>
         <div class="faq-item">
           <button class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-question-text">朝と夜、おすすめの使い方は？</span>
+            <span class="faq-question-text">朝と夜、<wbr>おすすめの<wbr>使い方は？</span>
             <span class="faq-toggle"></span>
           </button>
           <div class="faq-answer">
@@ -2924,7 +2988,7 @@
         </div>
         <div class="faq-item">
           <button class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-question-text">1本でどのくらい使えますか？</span>
+            <span class="faq-question-text">1本で<wbr>どのくらい<wbr>使えますか？</span>
             <span class="faq-toggle"></span>
           </button>
           <div class="faq-answer">
@@ -2933,7 +2997,7 @@
         </div>
         <div class="faq-item">
           <button class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-question-text">注文から届くまでどのくらいかかりますか？</span>
+            <span class="faq-question-text">注文から<wbr>届くまで<wbr>どのくらい<wbr>かかりますか？</span>
             <span class="faq-toggle"></span>
           </button>
           <div class="faq-answer">
@@ -2942,7 +3006,7 @@
         </div>
         <div class="faq-item">
           <button class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-question-text">返品・交換はできますか？</span>
+            <span class="faq-question-text">返品・交換は<wbr>できますか？</span>
             <span class="faq-toggle"></span>
           </button>
           <div class="faq-answer">
@@ -2951,7 +3015,7 @@
         </div>
         <div class="faq-item">
           <button class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-question-text">ベルガモットとグレープフルーツの香り、どちらを選べばいいですか？</span>
+            <span class="faq-question-text">ベルガモットと<wbr>グレープフルーツの香り、<wbr>どちらを<wbr>選べばいいですか？</span>
             <span class="faq-toggle"></span>
           </button>
           <div class="faq-answer">
@@ -2960,7 +3024,7 @@
         </div>
         <div class="faq-item">
           <button class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-question-text">定期便はいつでも解約できますか？</span>
+            <span class="faq-question-text">定期便は<wbr>いつでも<wbr>解約<wbr>できますか？</span>
             <span class="faq-toggle"></span>
           </button>
           <div class="faq-answer">
@@ -2969,7 +3033,7 @@
         </div>
         <div class="faq-item">
           <button class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-question-text">送料はかかりますか？</span>
+            <span class="faq-question-text">送料は<wbr>かかりますか？</span>
             <span class="faq-toggle"></span>
           </button>
           <div class="faq-answer">
@@ -2978,7 +3042,7 @@
         </div>
         <div class="faq-item">
           <button class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-question-text">支払い方法は何が使えますか？</span>
+            <span class="faq-question-text">支払い方法は<wbr>何が<wbr>使えますか？</span>
             <span class="faq-toggle"></span>
           </button>
           <div class="faq-answer">

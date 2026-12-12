@@ -14,7 +14,7 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Noto Sans JP', sans-serif;
-      font-weight: 300;
+      font-weight: 400;
       color: #1a1a18;
       background: #FAFAF7;
       line-height: 1.8;
@@ -31,9 +31,17 @@
       --gold-light:  #E8D4B5;
       --text:        #1a1a18;
       --text-mid:    #4A4A46;
-      --text-light:  #8A8A82;
+      --text-light:  #66665F;
       --white:       #FFFFFF;
       --border:      rgba(43,61,44,0.12);
+      --gold-ink:    #85663A;
+
+      /* Same type roles as index.html */
+      --fs-h2:   clamp(1.75rem, 3.4vw, 2.75rem);
+      --fs-h3:   clamp(1.25rem, 1.6vw, 1.375rem);
+      --fs-body: 1.0625rem;
+      --fs-sub:  1rem;
+      --fs-note: 0.875rem;
     }
 
     /* HEADER */
@@ -57,7 +65,7 @@
       color: var(--green-deep);
     }
     .header-back {
-      font-size: 0.78rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.12em;
       color: var(--text-mid);
       display: flex;
@@ -81,22 +89,22 @@
     }
     .page-label {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.72rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-ink);
       display: block;
       margin-bottom: 1rem;
     }
     .page-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-size: var(--fs-h2);
       font-weight: 300;
       color: var(--green-deep);
       margin-bottom: 1rem;
     }
     .page-date {
-      font-size: 0.78rem;
+      font-size: var(--fs-note);
       color: var(--text-light);
       letter-spacing: 0.1em;
     }
@@ -108,7 +116,7 @@
       padding: 5rem 2rem 8rem;
     }
     .page-intro {
-      font-size: 0.88rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2.2;
       padding: 2rem;
@@ -126,7 +134,7 @@
     }
     .policy-section h2 {
       font-family: 'Noto Serif JP', serif;
-      font-size: 1rem;
+      font-size: var(--fs-h3);
       font-weight: 400;
       color: var(--green-deep);
       margin-bottom: 1.2rem;
@@ -143,7 +151,7 @@
       flex-shrink: 0;
     }
     .policy-section p {
-      font-size: 0.85rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2.2;
       margin-bottom: 0.8rem;
@@ -153,7 +161,7 @@
       margin: 0.6rem 0 0.8rem;
     }
     .policy-section li {
-      font-size: 0.85rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2;
       margin-bottom: 0.3rem;
@@ -165,7 +173,7 @@
       margin-top: 1rem;
     }
     .contact-box p {
-      font-size: 0.85rem;
+      font-size: var(--fs-body);
       color: var(--text-mid);
       line-height: 2;
       margin: 0;
@@ -174,7 +182,7 @@
       margin-top: 4rem;
       padding-top: 2rem;
       border-top: 1px solid var(--border);
-      font-size: 0.78rem;
+      font-size: var(--fs-note);
       color: var(--text-light);
       line-height: 2;
     }
@@ -182,7 +190,7 @@
     /* FOOTER */
     footer {
       background: #1a1a18;
-      color: rgba(255,255,255,0.5);
+      color: rgba(255,255,255,0.65);
       padding: 2.5rem 2rem;
       text-align: center;
     }
@@ -202,21 +210,37 @@
       margin-bottom: 1.5rem;
     }
     .footer-links a {
-      font-size: 0.75rem;
+      font-size: var(--fs-sub);
       letter-spacing: 0.1em;
-      color: rgba(255,255,255,0.4);
+      color: rgba(255,255,255,0.7);
       transition: color 0.2s;
     }
     .footer-links a:hover { color: rgba(255,255,255,0.8); }
     .footer-copy {
-      font-size: 0.72rem;
+      font-size: var(--fs-note);
       font-family: 'Cormorant Garamond', serif;
       letter-spacing: 0.1em;
     }
 
     @media (max-width: 640px) {
-      .page-content { padding: 3rem 1.5rem 5rem; }
+      :root { --fs-h2: clamp(1.5rem, 7.5vw, 1.75rem); }
+      header { padding: 1rem 1.25rem; }
+      .header-logo { font-size: 1.35rem; }
+      .page-hero { padding: 3.5rem 1.25rem 3rem; }
+      .page-content { padding: 3rem 1.25rem 5rem; }
+      .page-intro, .contact-box { padding: 1.5rem 1.25rem; }
+      .footer-links { gap: 0.75rem 1.5rem; }
     }
+    /* Headings break only at punctuation or the <wbr> phrase marks. */
+    h1, h2 { line-height: 1.5; }
+    h1, h2, .header-back, .footer-links a {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    .header-back { letter-spacing: 0.04em; white-space: nowrap; }
+    .page-label { letter-spacing: 0.18em; }
+    :is(p, li) { text-wrap: pretty; }
   </style>
 </head>
 <body>
@@ -228,7 +252,7 @@
 
   <div class="page-hero">
     <span class="page-label">Legal</span>
-    <h1 class="page-title">プライバシーポリシー</h1>
+    <h1 class="page-title">プライバシー<wbr>ポリシー</h1>
     <p class="page-date">制定：2024年 ／ 最終改定：2026年4月</p>
   </div>
 
@@ -238,7 +262,7 @@
     </p>
 
     <div class="policy-section">
-      <h2 data-num="01">収集する個人情報</h2>
+      <h2 data-num="01"><span>収集する<wbr>個人情報</span></h2>
       <p>当ブランドでは、商品の購入・お問い合わせ・公式LINEへのご登録にあたり、以下の情報をお預かりすることがあります。</p>
       <ul>
         <li>氏名・住所・電話番号・メールアドレスなどの連絡先情報</li>
@@ -250,7 +274,7 @@
     </div>
 
     <div class="policy-section">
-      <h2 data-num="02">個人情報の利用目的</h2>
+      <h2 data-num="02"><span>個人情報の<wbr>利用目的</span></h2>
       <p>収集した個人情報は、以下の目的に限り利用します。目的外での利用は行いません。</p>
       <ul>
         <li>商品の発送・注文管理・配送状況のご連絡</li>
@@ -262,7 +286,7 @@
     </div>
 
     <div class="policy-section">
-      <h2 data-num="03">個人情報の第三者への提供</h2>
+      <h2 data-num="03"><span>個人情報の<wbr>第三者への<wbr>提供</span></h2>
       <p>当ブランドは、以下の場合を除き、お客様の個人情報を第三者に提供・開示することはありません。</p>
       <ul>
         <li>お客様の同意がある場合</li>
@@ -273,33 +297,33 @@
     </div>
 
     <div class="policy-section">
-      <h2 data-num="04">個人情報の安全管理</h2>
+      <h2 data-num="04"><span>個人情報の<wbr>安全管理</span></h2>
       <p>当ブランドは、お客様の個人情報を適切に管理し、不正アクセス・紛失・漏洩・改ざん・破壊などが発生しないよう、合理的な安全管理措置を講じます。個人情報を取り扱うスタッフには、適切な監督を行います。</p>
     </div>
 
     <div class="policy-section">
-      <h2 data-num="05">Cookieについて</h2>
+      <h2 data-num="05"><span>Cookieについて</span></h2>
       <p>当ウェブサイトでは、ユーザー体験の向上・アクセス解析を目的としてCookieを使用する場合があります。CookieはブラウザのCookie設定を変更することで無効にできますが、一部機能が制限される場合があります。</p>
       <p>アクセス解析ツール（Google Analytics等）を利用する場合があります。収集されるデータは匿名化されており、個人を特定するものではありません。</p>
     </div>
 
     <div class="policy-section">
-      <h2 data-num="06">個人情報の開示・訂正・削除</h2>
+      <h2 data-num="06"><span>個人情報の<wbr>開示・<wbr>訂正・<wbr>削除</span></h2>
       <p>お客様ご自身の個人情報の開示・訂正・利用停止・削除をご希望の場合は、下記お問い合わせ先までご連絡ください。ご本人確認の上、合理的な期間内に対応いたします。</p>
     </div>
 
     <div class="policy-section">
-      <h2 data-num="07">未成年者の個人情報</h2>
+      <h2 data-num="07"><span>未成年者の<wbr>個人情報</span></h2>
       <p>18歳未満のお客様が当ブランドの商品をご購入される場合は、保護者の同意を得た上でお申し込みください。</p>
     </div>
 
     <div class="policy-section">
-      <h2 data-num="08">プライバシーポリシーの変更</h2>
+      <h2 data-num="08"><span>プライバシー<wbr>ポリシーの<wbr>変更</span></h2>
       <p>本ポリシーは、法令の改正やサービス内容の変更等に伴い、予告なく変更する場合があります。変更後のポリシーは、このページにて公開します。重要な変更の場合は、公式LINEにてお知らせします。</p>
     </div>
 
     <div class="policy-section">
-      <h2 data-num="09">お問い合わせ先</h2>
+      <h2 data-num="09"><span>お問い合わせ先</span></h2>
       <p>個人情報の取り扱いに関するお問い合わせは、下記よりご連絡ください。</p>
       <div class="contact-box">
         <p>
